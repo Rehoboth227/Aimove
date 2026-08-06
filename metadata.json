@@ -1,0 +1,6 @@
+{
+  "name": "REHOMOVE Logistics",
+  "description": "Logistics service for Riders, Business Owners, and Admins with real-time tracking, wallet management, and API integration reports.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
