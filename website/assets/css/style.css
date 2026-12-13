@@ -323,3 +323,52 @@ i,em{font-variant-ligatures:no-common-ligatures}
 [hidden]{display:none!important}
 @media (max-width:700px){.tcard{width:200px;height:140px;left:-100px;top:-70px;padding:14px}.tcard b{font-size:17px}}
 @media (max-width:700px){.ba .handle::after{top:30%}}
+
+/* ---------- youth & schools ---------- */
+.yhead{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(28px,5vw,72px);align-items:end}
+@media (max-width:860px){.yhead{grid-template-columns:1fr}}
+.aims{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin-top:40px}
+@media (max-width:700px){.aims{grid-template-columns:1fr}}
+.aims div{border-left:3px solid var(--ember);padding:4px 0 4px 18px}
+.aims b{font:600 13px var(--sans);color:var(--ember)}
+.aims p{font:400 21px/1.4 var(--serif);margin:6px 0 0;color:var(--ash)}
+.yh{font-size:clamp(24px,2.6vw,30px);margin:64px 0 18px}
+.ages{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.ages div{background:var(--night);color:var(--parchment);border-radius:18px;padding:24px 22px;display:flex;flex-direction:column;gap:4px}
+.ages span{font:700 clamp(34px,4.4vw,56px)/1 var(--serif);color:var(--glow);font-variant-numeric:lining-nums}
+.ages b{font-size:17px;font-weight:600}
+@media (max-width:600px){.ages{grid-template-columns:1fr}.ages div{flex-direction:row;align-items:baseline;gap:14px}}
+.focus{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+@media (max-width:1000px){.focus{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:600px){.focus{grid-template-columns:1fr}}
+.fc{background:#fff;border:1px solid #E5DCCD;border-radius:18px;padding:24px}
+.fc svg{width:44px;height:44px;margin-bottom:12px}
+.fc h4{font-size:21px;margin-bottom:10px}
+.fc ul{margin:0;padding-left:18px;font-size:15px;color:#5b524b}
+.fc li{margin-bottom:6px}
+.small-big{margin-top:64px;display:grid;grid-template-columns:1.2fr .8fr;gap:clamp(24px,4vw,56px);align-items:center;background:var(--altar);color:var(--parchment);border-radius:24px;padding:clamp(28px,4vw,52px)}
+@media (max-width:800px){.small-big{grid-template-columns:1fr}}
+.sb-verse{font:italic 400 clamp(22px,2.6vw,32px)/1.4 var(--serif);margin:0;color:#fff}
+.small-big cite{display:block;font:600 13px var(--sans);font-style:normal;color:var(--glow);margin-top:12px}
+.small-big > p{font-size:17px;margin:0;color:#eadfd2}
+.small-big > p b{color:#fff}
+.prog{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+@media (max-width:900px){.prog{grid-template-columns:1fr}}
+.prog > li{background:#fff;border:1px solid #E5DCCD;border-radius:18px;padding:26px;position:relative}
+.prog .when{display:inline-block;font:600 12.5px var(--sans);color:#fff;background:var(--ember);padding:4px 12px;border-radius:999px;margin-bottom:12px}
+.prog h4{font-size:24px;margin-bottom:10px}
+.prog ul{margin:0;padding-left:18px;font-size:15px;color:#5b524b}
+.prog li li{margin-bottom:5px}
+.prog p{font-size:15px;color:#5b524b;margin:0}
+.teen-reg{margin-top:64px;display:grid;grid-template-columns:.8fr 1.2fr;gap:clamp(24px,4vw,56px);background:#fff;border:1px solid #E5DCCD;border-radius:24px;padding:clamp(24px,4vw,48px)}
+@media (max-width:900px){.teen-reg{grid-template-columns:1fr}}
+.teen-reg h3{font-size:clamp(26px,3vw,34px);color:var(--ember);margin-bottom:12px}
+.teen-reg > div p{color:#5b524b}
+.form .consent{flex-direction:row;align-items:flex-start;gap:12px;font-weight:500;line-height:1.5}
+.form .consent input{width:20px;height:20px;min-height:0;margin-top:3px;accent-color:var(--ember);flex:none}
+.schools .form .msg.ok{color:#2f6b3b}.schools .form .msg.bad{color:#b0341a}
+
+.form .chips label{flex-direction:row;align-items:center;font-weight:500;font-size:15px}
+.form .chips input{width:18px;height:18px;min-height:0;padding:0;border:0}
+/* Libre Caslon italic has decorative st/ct ligatures; keep italics plain */
+:is(.verse,.sb-verse,.signed,.foot .over p,.portrait figcaption,.hero h1 i,.oath){font-variant-ligatures:no-common-ligatures}

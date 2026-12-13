@@ -40,7 +40,7 @@ All effects respect "reduce motion" settings and pause when off screen.
    Paste the result into `admin_password_hash`. The admin page stays locked until you do.
 3. Recommended: move `data_dir` outside the public web folder. The bundled `data/` folder is blocked by `.htaccess` on Apache; on Nginx add `location /data/ { deny all; }` and `location ~ ^/api/(config|lib)\.php { deny all; }`.
 4. Optional: set `notify_email` to get an email for each submission (needs `mail()` on the server).
-5. Open `/admin/` to see registrations, Faith Line requests and subscribers, approve registrations and download CSV files.
+5. Open `/admin/` to see registrations, teens, Faith Line requests and subscribers, approve registrations and download CSV files.
 
 ## Forms
 
@@ -48,6 +48,7 @@ All effects respect "reduce motion" settings and pause when off screen.
 |---|---|---|
 | Registration (`join.html`) | `api/register.php` | `data/registrations/RF-XXXXXX.json` (the tag code) |
 | Prayer request / community need / testimony | `api/request.php` | `data/requests/` |
+| Teens programme (free, with parent/guardian consent) | `api/teen.php` | `data/teens/` |
 | Newsletter | `api/subscribe.php` | `data/subscribers/` |
 
 Forms work with or without JavaScript. They are protected with input checks, a honeypot field, same-origin checks and a per-connection hourly limit.

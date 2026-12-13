@@ -23,7 +23,7 @@ if (($_POST['action'] ?? '') === 'login') {
 if (($_GET['logout'] ?? '') === '1') { $_SESSION = []; session_destroy(); header('Location: index.php'); exit; }
 $in = !empty($_SESSION['admin']);
 
-$kinds = ['registrations' => 'Registrations', 'requests' => 'Faith Line', 'subscribers' => 'Subscribers'];
+$kinds = ['registrations' => 'Registrations', 'teens' => 'Teens', 'requests' => 'Faith Line', 'subscribers' => 'Subscribers'];
 $kind = array_key_exists($_GET['k'] ?? '', $kinds) ? $_GET['k'] : 'registrations';
 
 if ($in && ($_POST['action'] ?? '') === 'status' && hash_equals($csrf, (string)($_POST['csrf'] ?? ''))) {
@@ -100,8 +100,9 @@ details summary{cursor:pointer;color:#B8441E}details dl{display:grid;grid-templa
       <?php if (!$rows): ?><tr><td colspan="6">Nothing here yet.</td></tr><?php endif ?>
       <?php foreach ($rows as $r):
         $name = $kind === 'registrations' ? trim(($r['surname'] ?? '') . ' ' . ($r['other_names'] ?? '')) : ($r['name'] ?? $r['email'] ?? '');
-        $contact = $kind === 'registrations' ? ($r['phone'] ?? '') . ' ' . ($r['email'] ?? '') : ($r['contact'] ?? '');
-        $summary = $kind === 'registrations' ? $h($r['services'] ?? []) : ($kind === 'requests' ? $h(ucfirst($r['type'] ?? '')) . ': ' . $h(mb_strimwidth($r['message'] ?? '', 0, 90, '…')) : '');
+        if ($kind === 'teens') $name .= ' (' . ($r['age'] ?? '') . ')';
+        $contact = in_array($kind, ['registrations', 'teens'], true) ? ($kind === 'teens' ? ($r['guardian'] ?? '') . ' · ' : '') . ($r['phone'] ?? '') . ' ' . ($r['email'] ?? '') : ($r['contact'] ?? '');
+        $summary = $kind === 'teens' ? $h($r['age_group'] ?? '') : ($kind === 'registrations' ? $h($r['services'] ?? []) : ($kind === 'requests' ? $h(ucfirst($r['type'] ?? '')) . ': ' . $h(mb_strimwidth($r['message'] ?? '', 0, 90, '…')) : ''));
         $status = $r['status'] ?? '';
       ?>
         <tr>
