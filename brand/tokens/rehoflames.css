@@ -1,0 +1,36 @@
+/* Rehoflames brand tokens. Import once, then use the variables. */
+@font-face { font-family: "Libre Caslon Text"; src: url("../fonts/LibreCaslonText-Variable.ttf") format("truetype"); font-weight: 400 700; font-style: normal; font-display: swap; }
+@font-face { font-family: "Libre Caslon Text"; src: url("../fonts/LibreCaslonText-Italic-Variable.ttf") format("truetype"); font-weight: 400 700; font-style: italic; font-display: swap; }
+@font-face { font-family: "Hanken Grotesk"; src: url("../fonts/HankenGrotesk-Variable.ttf") format("truetype"); font-weight: 100 900; font-display: swap; }
+
+:root {
+  --rf-ember: #B8441E;
+  --rf-kindling: #E0662B;
+  --rf-glow: #E9A54B;
+  --rf-clay: #7A2E14;
+  --rf-night: #161B19;
+  --rf-ash: #2A2623;
+  --rf-smoke: #A9AAA4;
+  --rf-parchment: #EFE7DA;
+  --rf-linen: #F8F4EC;
+
+  --rf-altar: linear-gradient(100deg, #161B19 0%, #3A2416 38%, #7A3614 72%, #A24A12 100%);
+
+  --rf-font-display: "Libre Caslon Text", Georgia, "Times New Roman", serif;
+  --rf-font-text: "Hanken Grotesk", "Helvetica Neue", Arial, sans-serif;
+
+  --rf-radius-sm: 6px;
+  --rf-radius-md: 12px;
+  --rf-radius-lg: 24px;
+}
+
+/* Film-grain overlay used on gradient backgrounds. Add class="rf-grain" to a positioned element. */
+.rf-grain { position: relative; isolation: isolate; }
+.rf-grain::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none; z-index: 1;
+  opacity: .22; mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .9 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+}
+
+/* Libre Caslon Italic has a decorative "st" ligature; keep italics plain and readable. */
+i, em, [style*="italic"] { font-variant-ligatures: no-common-ligatures; }

@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<!-- Rehoflames letterhead, A4. Print to PDF from a browser (margins: none) or with brand/tools/render.js. -->
+<html><head><meta charset="utf-8"><title>Rehoflames letterhead</title>
+<link rel="stylesheet" href="../tokens/rehoflames.css">
+<style>
+  @page{size:A4;margin:0}
+  html,body{margin:0}
+  .page{width:210mm;height:297mm;box-sizing:border-box;padding:22mm 24mm 18mm;display:flex;flex-direction:column;background:#fff;position:relative}
+  .page::before{content:"";position:absolute;left:0;top:0;bottom:0;width:6mm;background:linear-gradient(180deg,#E0662B,#B8441E 45%,#7A2E14)}
+  header{display:flex;justify-content:space-between;align-items:center;padding-bottom:9mm;border-bottom:.4mm solid #E5DCCD}
+  header img{height:15mm}
+  header .meta{font-family:var(--rf-font-text);font-size:8.5pt;line-height:1.6;text-align:right;color:#6b625b}
+  main{flex:1;padding-top:14mm;font-family:var(--rf-font-text);font-size:10.5pt;line-height:1.65;color:#2a2623}
+  main h1{font-family:var(--rf-font-display);font-weight:700;color:var(--rf-ember);font-size:20pt;margin:0 0 6mm}
+  footer{font-family:var(--rf-font-display);font-style:italic;font-size:9pt;color:var(--rf-clay);text-align:center;padding-top:6mm;border-top:.4mm solid #E5DCCD}
+</style></head>
+<body><div class="page">
+  <header><img src="../logo/rehoflames-lockup-horizontal.svg" alt="Rehoflames">
+    <div class="meta">hello@yourdomain.org<br>@rehoflames<br>yourdomain.org</div></header>
+  <main>
+    <p>13 December 2026</p>
+    <h1>Dear Friend,</h1>
+    <p>Write the body of the letter here. Keep paragraphs short and warm. The letterhead uses Hanken Grotesk for body copy and Libre Caslon Text for headings and scripture.</p>
+    <p>Grace and peace,</p>
+    <p><b>Your Name</b><br>Rehoflames</p>
+  </main>
+  <footer>“The fire shall ever be burning upon the altar; it shall never go out.” Leviticus 6:13</footer>
+</div></body></html>

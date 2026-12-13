@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<!-- Rehoflames business card, 3.5 x 2 in at 300 dpi (1050 x 600 each side). Front above, back below.
+     Replace the placeholder name and contact lines. -->
+<html><head><meta charset="utf-8"><title>Rehoflames business card</title>
+<link rel="stylesheet" href="../tokens/rehoflames.css">
+<style>
+  html,body{margin:0;background:#cfc8bd}
+  .card{width:1050px;height:600px;box-sizing:border-box;overflow:hidden}
+  .front{background:var(--rf-altar);display:flex;align-items:center;justify-content:center}
+  .front img{height:190px;position:relative;z-index:2}
+  .back{background:var(--rf-linen);padding:80px 90px;display:flex;flex-direction:column;justify-content:space-between;color:var(--rf-night)}
+  .name{font-family:var(--rf-font-display);font-weight:700;font-size:58px;color:var(--rf-ember)}
+  .role{font-family:var(--rf-font-text);font-weight:600;font-size:22px;letter-spacing:.3em;text-transform:uppercase;color:var(--rf-clay);margin-top:12px}
+  .row{display:flex;justify-content:space-between;align-items:flex-end}
+  .contact{font-family:var(--rf-font-text);font-size:26px;line-height:1.65;color:#3b3430}
+  .row img{height:120px}
+</style></head>
+<body>
+<div class="card front rf-grain"><img src="../logo/rehoflames-lockup-horizontal-dark.svg" alt="Rehoflames"></div>
+<div style="height:24px"></div>
+<div class="card back">
+  <div><div class="name">Your Name</div><div class="role">Founder</div></div>
+  <div class="row">
+    <div class="contact">@rehoflames<br>hello@yourdomain.org<br>+000 000 000 0000</div>
+    <img src="../logo/rehoflames-mark.svg" alt="">
+  </div>
+</div>
+</body></html>

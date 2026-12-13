@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rehoflames Brand Identity</title>
+<link rel="icon" href="logo/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="tokens/rehoflames.css">
+<style>
+  *{box-sizing:border-box}
+  html,body{margin:0}
+  body{font-family:var(--rf-font-text);color:#2A2623;background:var(--rf-linen);line-height:1.6;font-size:17px}
+  img{max-width:100%;display:block}
+  h1,h2,h3{font-family:var(--rf-font-display);font-weight:700;line-height:1.15;margin:0}
+  h2{font-size:clamp(34px,4.2vw,52px);color:var(--rf-ember);margin-bottom:20px}
+  h3{font-size:22px;margin:0 0 8px;color:#2A2623}
+  p{margin:0 0 14px;max-width:68ch}
+  .eyebrow{font-weight:600;font-size:12.5px;letter-spacing:.32em;text-transform:uppercase;color:var(--rf-clay);margin-bottom:14px}
+  .wrap{max-width:1160px;margin:0 auto;padding:0 32px}
+  section{padding:104px 0;border-top:1px solid #E5DCCD}
+  .grid{display:grid;gap:24px}
+  .g2{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .g4{grid-template-columns:repeat(4,minmax(0,1fr))}
+  @media (max-width:820px){.g2,.g3,.g4{grid-template-columns:1fr}}
+  .tile{border-radius:var(--rf-radius-md);padding:40px;display:flex;align-items:center;justify-content:center;min-height:240px}
+  .cap{font-size:13px;color:#6b625b;margin-top:10px}
+  .note{background:#fff;border:1px solid #E5DCCD;border-radius:var(--rf-radius-md);padding:24px}
+  .note p:last-child{margin:0}
+
+  /* cover */
+  .cover{background:var(--rf-altar);color:var(--rf-parchment);min-height:92vh;display:flex;align-items:center;border:0}
+  .cover .wrap{position:relative;z-index:2;width:100%}
+  .cover img{height:clamp(90px,13vw,150px)}
+  .cover .tag{font-family:var(--rf-font-display);font-size:clamp(26px,3vw,36px);margin:48px 0 10px;color:#E7E2D9}
+  .cover .tag b{color:#fff}
+  .cover .meta{font-size:12.5px;letter-spacing:.32em;text-transform:uppercase;color:var(--rf-glow)}
+
+  /* story */
+  .verse,.verse *{font-variant-ligatures:no-common-ligatures}
+  .verse{font-family:var(--rf-font-display);font-style:italic;font-size:22px;line-height:1.5;color:var(--rf-clay);border-left:3px solid var(--rf-ember);padding-left:20px;margin:24px 0}
+  .verse cite{display:block;font-family:var(--rf-font-text);font-style:normal;font-weight:600;font-size:12px;letter-spacing:.28em;text-transform:uppercase;margin-top:8px;color:#6b625b}
+  .pillar{background:#fff;border:1px solid #E5DCCD;border-radius:var(--rf-radius-md);padding:28px}
+  .pillar .n{font-family:var(--rf-font-display);font-size:40px;color:var(--rf-kindling);line-height:1}
+
+  /* voice */
+  .dd{display:grid;grid-template-columns:1fr 1fr;gap:0;border:1px solid #E5DCCD;border-radius:var(--rf-radius-md);overflow:hidden;background:#fff}
+  .dd > div{padding:18px 22px;border-top:1px solid #EFE7DA}
+  .dd .h{font-weight:600;font-size:12.5px;letter-spacing:.24em;text-transform:uppercase;border-top:0}
+  .dd .yes{color:#2f5d3a}.dd .no{color:#9b2c1a}
+
+  /* logo */
+  .anatomy{position:relative;background:#fff;border-radius:var(--rf-radius-md);border:1px solid #E5DCCD;padding:48px;display:flex;justify-content:center}
+  .clear{position:relative;padding:44px;outline:1.5px dashed var(--rf-kindling);outline-offset:0}
+  .clear::before{content:"x";position:absolute;top:8px;left:12px;font-family:var(--rf-font-display);font-style:italic;color:var(--rf-kindling)}
+  .misuse{position:relative}
+  .misuse .tile{min-height:180px}
+  .misuse .x{position:absolute;top:12px;right:14px;width:26px;height:26px;border-radius:50%;background:#9b2c1a;color:#fff;font-weight:700;display:grid;place-items:center;font-size:14px}
+
+  /* colour */
+  .sw{border-radius:var(--rf-radius-md);overflow:hidden;border:1px solid #E5DCCD;background:#fff}
+  .sw .c{height:150px;padding:18px;display:flex;align-items:flex-end;font-family:var(--rf-font-display);font-weight:700;font-size:22px}
+  .sw .d{padding:14px 18px;font-size:13.5px;line-height:1.5}
+  .sw code{font-family:ui-monospace,Menlo,monospace;font-size:12.5px;color:#2A2623}
+  .grad{height:160px;border-radius:var(--rf-radius-md);background:var(--rf-altar)}
+  .ratio{display:flex;height:40px;border-radius:var(--rf-radius-sm);overflow:hidden;margin-top:16px}
+
+  /* type */
+  .spec{background:#fff;border:1px solid #E5DCCD;border-radius:var(--rf-radius-md);padding:36px}
+  .spec .big{font-size:84px;line-height:1;margin:10px 0 18px}
+  .scale div{display:flex;align-items:baseline;gap:20px;padding:12px 0;border-top:1px solid #EFE7DA}
+  .scale span{font-family:var(--rf-font-text);font-size:12px;color:#6b625b;width:150px;flex:none}
+
+  /* applications */
+  .app{border-radius:var(--rf-radius-md);overflow:hidden;background:#d9d1c4;border:1px solid #E5DCCD}
+  .dark{background:var(--rf-night);color:var(--rf-parchment)}
+  .dark h2{color:var(--rf-parchment)}
+  .dark .eyebrow{color:var(--rf-glow)}
+  .dark p{color:#d6d0c6}
+  footer{background:var(--rf-night);color:var(--rf-smoke);padding:56px 0;font-size:14px}
+  .files{font-family:ui-monospace,Menlo,monospace;font-size:13.5px;line-height:1.9;columns:2;column-gap:40px}
+  @media (max-width:820px){.files{columns:1}}
+</style>
+</head>
+<body>
+
+<header class="cover rf-grain">
+  <div class="wrap">
+    <img src="logo/rehoflames-lockup-horizontal-dark.svg" alt="Rehoflames">
+    <p class="tag">Burning for <b>Him Alone</b>.</p>
+    <div class="meta">Brand identity guidelines · Version 1.0 · December 2026</div>
+  </div>
+</header>
+
+<!-- 01 STORY -->
+<section>
+  <div class="wrap grid g2" style="gap:64px">
+    <div>
+      <div class="eyebrow">01 · The story</div>
+      <h2>A fire with room in it</h2>
+      <p><b>Rehoflames</b> joins two pictures from Scripture. <i>Rehoboth</i> is the well Isaac named when God gave him room after many quarrels: a broad place where there was space to grow. <i>Flames</i> is the fire of God: the altar fire that was never to go out, and the tongues of fire that rested on the disciples at Pentecost.</p>
+      <p>Together they describe what the ministry is for: a wide, welcoming place where hearts are set on fire for Jesus. Not for the blessing or the gift, but for <b>Him alone</b>.</p>
+      <div class="verse">“For now the LORD hath made room for us, and we shall be fruitful in the land.”<cite>Genesis 26 : 22</cite></div>
+      <div class="verse">“The fire shall ever be burning upon the altar; it shall never go out.”<cite>Leviticus 6 : 13</cite></div>
+    </div>
+    <div>
+      <div class="eyebrow">Purpose</div>
+      <h3 style="font-size:30px;line-height:1.25;margin-bottom:28px">To kindle a single-hearted devotion to Christ, so that people want the Lord more than anything He gives.</h3>
+      <div class="eyebrow">Tagline</div>
+      <p style="font-family:var(--rf-font-display);font-size:28px;color:var(--rf-ember);margin-bottom:28px"><b>Burning for Him Alone.</b></p>
+      <div class="eyebrow">Anchor verse</div>
+      <div class="verse" style="margin-top:0">“Let this mind be in you, which was also in Christ Jesus.”<cite>Philippians 2 : 5</cite></div>
+    </div>
+  </div>
+  <div class="wrap grid g4" style="margin-top:56px">
+    <div class="pillar"><div class="n">i</div><h3>Him alone</h3><p>Christ is the centre and the reward. Every post points past the blessing to the Lord.</p></div>
+    <div class="pillar"><div class="n">ii</div><h3>Living fire</h3><p>Spirit-led and alive. We share what God is teaching us now, not stale formulas.</p></div>
+    <div class="pillar"><div class="n">iii</div><h3>Room</h3><p>Like Rehoboth, a broad place. Welcoming, never harsh; there is room at this altar.</p></div>
+    <div class="pillar"><div class="n">iv</div><h3>The Word</h3><p>Rooted in Scripture. Every word we publish should stand on what God has said.</p></div>
+  </div>
+</section>
+
+<!-- 02 VOICE -->
+<section>
+  <div class="wrap">
+    <div class="eyebrow">02 · Voice</div>
+    <h2>Speak like a testimony, not a slogan</h2>
+    <p>Rehoflames sounds like a friend telling you what the Holy Spirit taught them this week: warm, honest, reverent and personal. We write in the first person, we let Scripture do the heavy lifting, and we keep it short enough to read twice.</p>
+    <div class="grid g3" style="margin:32px 0">
+      <div class="note"><h3>Warm</h3><p>Invite, don't scold. Write to one person.</p></div>
+      <div class="note"><h3>Reverent</h3><p>“LORD”, “Him”, “His”: honour God in the details. No hype, no gimmicks.</p></div>
+      <div class="note"><h3>Personal</h3><p>“I remember when the Holy Spirit was teaching me this…” Stories beat statements.</p></div>
+    </div>
+    <div class="dd">
+      <div class="h yes">We say</div><div class="h no">We avoid</div>
+      <div>“Once it was the gift I wanted. Now it’s Him alone.”</div><div>“10 SECRETS to unlock your breakthrough 🔥🔥🔥”</div>
+      <div>“He asked me a question I couldn’t answer.”</div><div>“You NEED to hear this!!!”</div>
+      <div>Scripture quoted exactly, with its reference.</div><div>Paraphrases presented as quotes, or verses without a reference.</div>
+    </div>
+  </div>
+</section>
+
+<!-- 03 LOGO -->
+<section>
+  <div class="wrap">
+    <div class="eyebrow">03 · Logo</div>
+    <h2>The flame</h2>
+    <p>The mark is the Rehoflames flame, redrawn from the original artwork as a clean vector. A tall outer flame rises over a smaller one; between them an open channel holds an inner flame. Read it as the altar fire, the heart it kindles, and the room God makes inside.</p>
+    <div class="grid g2" style="margin-top:32px">
+      <div class="anatomy"><img src="logo/rehoflames-mark.svg" alt="Flame mark" style="height:300px"></div>
+      <div class="grid" style="gap:16px;align-content:start">
+        <div class="note"><h3>Wordmark</h3><p>“Rehoflames” is set in Libre Caslon Text Bold with its natural <i>fl</i> ligature. It is always one word with a capital R. Never retype it; use the supplied artwork.</p></div>
+        <div class="note"><h3>Clear space</h3><p>Keep a margin of <b>x</b> on every side, where x is one quarter of the flame’s height. Nothing else enters this space.</p></div>
+        <div class="note"><h3>Minimum size</h3><p>Flame: 16 px / 6 mm tall. Horizontal logo: 120 px / 30 mm wide. Below that, use the flame alone.</p></div>
+      </div>
+    </div>
+
+    <h3 style="margin:56px 0 16px">Lockups</h3>
+    <div class="grid g2">
+      <div><div class="tile" style="background:var(--rf-parchment)"><div class="clear"><img src="logo/rehoflames-lockup-horizontal.svg" alt="" style="height:90px"></div></div><div class="cap">Horizontal, the primary logo. Dashed line shows clear space.</div></div>
+      <div><div class="tile" style="background:var(--rf-parchment)"><img src="logo/rehoflames-lockup-stacked.svg" alt="" style="height:170px"></div><div class="cap">Stacked, for square and centred layouts.</div></div>
+      <div><div class="tile rf-grain" style="background:var(--rf-altar)"><img src="logo/rehoflames-lockup-horizontal-dark.svg" alt="" style="height:90px;position:relative;z-index:2"></div><div class="cap">On the altar gradient: ember flame, parchment wordmark.</div></div>
+      <div><div class="tile" style="background:var(--rf-night)"><img src="logo/rehoflames-lockup-horizontal-white.svg" alt="" style="height:90px"></div><div class="cap">One-colour white, for photos and single-colour printing.</div></div>
+    </div>
+
+    <h3 style="margin:56px 0 16px">Marks &amp; icons</h3>
+    <div class="grid g4">
+      <div><div class="tile" style="background:#fff;border:1px solid #E5DCCD"><img src="logo/rehoflames-mark-gradient.svg" alt="" style="height:150px"></div><div class="cap">Gradient flame, for large hero use.</div></div>
+      <div><div class="tile" style="background:#fff;border:1px solid #E5DCCD"><img src="logo/rehoflames-mark-black.svg" alt="" style="height:150px"></div><div class="cap">Black, for stamps, engraving and fax.</div></div>
+      <div><div class="tile" style="background:#d9d1c4"><img src="logo/rehoflames-avatar-round.svg" alt="" style="height:160px"></div><div class="cap">Profile picture (round crop).</div></div>
+      <div><div class="tile" style="background:#d9d1c4"><img src="logo/rehoflames-app-icon.svg" alt="" style="height:160px;border-radius:36px"></div><div class="cap">App icon and favicon.</div></div>
+    </div>
+
+    <h3 style="margin:56px 0 16px">Please don’t</h3>
+    <div class="grid g4 misuse">
+      <div class="misuse"><div class="x">✕</div><div class="tile" style="background:#fff;border:1px solid #E5DCCD"><img src="logo/rehoflames-mark.svg" alt="" style="height:120px;transform:scaleX(1.5)"></div><div class="cap">Stretch or squash the flame.</div></div>
+      <div class="misuse"><div class="x">✕</div><div class="tile" style="background:#fff;border:1px solid #E5DCCD"><img src="logo/rehoflames-mark.svg" alt="" style="height:120px;filter:hue-rotate(170deg)"></div><div class="cap">Recolour it outside the palette.</div></div>
+      <div class="misuse"><div class="x">✕</div><div class="tile" style="background:#fff;border:1px solid #E5DCCD"><img src="logo/rehoflames-mark.svg" alt="" style="height:120px;transform:rotate(-25deg)"></div><div class="cap">Rotate it or set it at an angle.</div></div>
+      <div class="misuse"><div class="x">✕</div><div class="tile" style="background:var(--rf-kindling)"><img src="logo/rehoflames-lockup-horizontal.svg" alt="" style="height:50px"></div><div class="cap">Place it on a clashing or low-contrast colour.</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- 04 COLOUR -->
+<section>
+  <div class="wrap">
+    <div class="eyebrow">04 · Colour</div>
+    <h2>Ember, night and parchment</h2>
+    <p>The palette comes straight from the original artwork: an ember flame burning in a dark room, warming toward amber. Use mostly Night or Parchment, Ember for the flame and headlines, and Glow sparingly, like a spark.</p>
+    <div class="grid g4" style="margin-top:32px">
+      <div class="sw"><div class="c" style="background:#B8441E;color:#fff">Ember</div><div class="d"><code>#B8441E · 184 68 30</code><br>Primary. The flame, headlines, key buttons.</div></div>
+      <div class="sw"><div class="c" style="background:#E0662B;color:#161B19">Kindling</div><div class="d"><code>#E0662B · 224 102 43</code><br>Bright flame. Text and buttons on dark, app icon.</div></div>
+      <div class="sw"><div class="c" style="background:#E9A54B;color:#161B19">Glow</div><div class="d"><code>#E9A54B · 233 165 75</code><br>Accent. Scripture references, small labels on dark.</div></div>
+      <div class="sw"><div class="c" style="background:#7A2E14;color:#EFE7DA">Clay</div><div class="d"><code>#7A2E14 · 122 46 20</code><br>Deep ember. Small accent text on light.</div></div>
+      <div class="sw"><div class="c" style="background:#161B19;color:#EFE7DA">Night</div><div class="d"><code>#161B19 · 22 27 25</code><br>Primary dark background.</div></div>
+      <div class="sw"><div class="c" style="background:#2A2623;color:#EFE7DA">Ash</div><div class="d"><code>#2A2623 · 42 38 35</code><br>Body text on light; cards on Night.</div></div>
+      <div class="sw"><div class="c" style="background:#EFE7DA;color:#7A2E14">Parchment</div><div class="d"><code>#EFE7DA · 239 231 218</code><br>Primary light background; text on dark.</div></div>
+      <div class="sw"><div class="c" style="background:#F8F4EC;color:#7A2E14">Linen</div><div class="d"><code>#F8F4EC · 248 244 236</code><br>Lightest surface; paper.</div></div>
+    </div>
+    <div class="grid g2" style="margin-top:40px;align-items:start">
+      <div>
+        <h3>The altar gradient</h3>
+        <div class="grad rf-grain"></div>
+        <div class="cap">Night → ember → amber, left to right, with a fine film grain. This is the signature background for posts, covers and cards.</div>
+        <h3 style="margin-top:28px">Proportion</h3>
+        <div class="ratio"><div style="flex:45;background:#161B19"></div><div style="flex:30;background:#EFE7DA"></div><div style="flex:17;background:#B8441E"></div><div style="flex:5;background:#E0662B"></div><div style="flex:3;background:#E9A54B"></div></div>
+        <div class="cap">Roughly 45 Night · 30 Parchment · 17 Ember · 5 Kindling · 3 Glow.</div>
+      </div>
+      <div class="note">
+        <h3>Contrast rules</h3>
+        <p><b>Parchment on Night</b> 14.2 : 1. Use freely.</p>
+        <p><b>Clay on Parchment</b> 7.7 : 1. Use for small text.</p>
+        <p><b>Ember on Linen/white</b> 4.9 to 5.4 : 1. Fine for text. <b>On Parchment</b> it is 4.4 : 1, so keep it to headlines 24 px and larger.</p>
+        <p><b>Kindling on Night</b> 5.1 : 1 and <b>Glow on Night</b> 8.3 : 1. Use these for text on dark.</p>
+        <p><b>Ember on Night</b> is only 3.2 : 1. It is right for the flame itself, but never for text.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 05 TYPE -->
+<section>
+  <div class="wrap">
+    <div class="eyebrow">05 · Typography</div>
+    <h2>A classic serif, a quiet sans</h2>
+    <div class="grid g2" style="margin-top:24px">
+      <div class="spec">
+        <div class="eyebrow">Display · Scripture · Quotes</div>
+        <div class="big" style="font-family:var(--rf-font-display)">Aa</div>
+        <h3 style="font-size:28px">Libre Caslon Text</h3>
+        <p>Regular, <i>Italic</i>, <b>Bold</b>. A Caslon serif with the gravity of an old Bible. Used for the wordmark, headlines, quotes and verses.</p>
+      </div>
+      <div class="spec">
+        <div class="eyebrow">Body · Interface · Labels</div>
+        <div class="big" style="font-family:var(--rf-font-text);font-weight:500">Aa</div>
+        <h3 style="font-size:28px;font-family:var(--rf-font-text)">Hanken Grotesk</h3>
+        <p>Regular, Medium, SemiBold. Clean and friendly, so the serif can lead. Labels and references are set in SemiBold capitals with wide letter-spacing.</p>
+      </div>
+    </div>
+    <div class="spec scale" style="margin-top:24px">
+      <div><span>Headline · Caslon Bold 56</span><b style="font-family:var(--rf-font-display);font-size:56px;line-height:1.1;color:var(--rf-ember)">Keep the fire burning</b></div>
+      <div><span>Quote · Caslon 30, key words bold</span><p style="font-family:var(--rf-font-display);font-size:30px;line-height:1.4;margin:0">Once it was the <b>Gift</b> I wanted, but now <b>Him Alone</b>.</p></div>
+      <div><span>Verse · Caslon Italic 22</span><i style="font-family:var(--rf-font-display);font-size:22px">“Let this mind be in you, which was also in Christ Jesus.”</i></div>
+      <div><span>Reference · Grotesk SemiBold 13, +0.32em</span><b style="font-size:13px;letter-spacing:.32em;color:var(--rf-clay)">PHILIPPIANS 2 : 5</b></div>
+      <div><span>Body · Grotesk 17 / 1.6</span><p style="margin:0">I remember when the Holy Spirit was teaching me this. He asked me some questions I could not answer…</p></div>
+    </div>
+    <div class="note" style="margin-top:24px"><p><b>The signature move:</b> in a quote, set the words that carry the message in bold, as in the original posts (<i>Blessing, Lord, Gift, Him Alone</i>). Bold two to four words, never a whole line. Both fonts are free (SIL Open Font License) and are included in <code>brand/fonts</code>.</p></div>
+  </div>
+</section>
+
+<!-- 06 IMAGERY -->
+<section class="dark">
+  <div class="wrap">
+    <div class="eyebrow">06 · Imagery &amp; texture</div>
+    <h2>Low light, warm fire</h2>
+    <div class="grid g3" style="margin-top:24px">
+      <div><h3 style="color:var(--rf-parchment)">Use</h3><p>Candlelight, embers, lamps and dawn. Hands lifted in worship, open Bibles, people in quiet prayer. Warm shadows, real moments and plenty of dark space for text.</p></div>
+      <div><h3 style="color:var(--rf-parchment)">Treat</h3><p>Grade photos warm. Lay them under the altar gradient at 60 to 80% opacity, and add the film grain so every post feels like it came from the same fire.</p></div>
+      <div><h3 style="color:var(--rf-parchment)">Avoid</h3><p>Cold blue tones, glossy stock smiles, cartoon fire, lens flares and busy backgrounds behind scripture.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 07 APPLICATIONS -->
+<section>
+  <div class="wrap">
+    <div class="eyebrow">07 · Applications</div>
+    <h2>Templates in use</h2>
+    <p>Each template is an editable HTML file in <code>brand/templates</code>. Change the text, then export it with <code>node brand/tools/render.js</code> or a browser screenshot.</p>
+    <div class="grid g3" style="margin-top:32px;align-items:start">
+      <div><div class="app"><img src="templates/previews/quote-post.jpg" alt="Quote post"></div><div class="cap">Quote post · 1080 × 1350</div></div>
+      <div><div class="app"><img src="templates/previews/story.jpg" alt="Story"></div><div class="cap">Story / reel cover · 1080 × 1920</div></div>
+      <div><div class="app"><img src="templates/previews/letterhead.jpg" alt="Letterhead"></div><div class="cap">Letterhead · A4 (PDF included)</div></div>
+    </div>
+    <div class="grid g2" style="margin-top:24px;align-items:start">
+      <div><div class="app"><img src="templates/previews/youtube-banner.jpg" alt="Channel banner"></div><div class="cap">Channel banner · 2560 × 1440</div></div>
+      <div><div class="app"><img src="templates/previews/business-card.jpg" alt="Business card"></div><div class="cap">Business card · 3.5 × 2 in, front and back</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- 08 FILES -->
+<section>
+  <div class="wrap">
+    <div class="eyebrow">08 · Files</div>
+    <h2>What’s in the kit</h2>
+    <div class="files">
+      logo/rehoflames-mark*.svg: flame (ember, gradient, white, black, parchment)<br>
+      logo/rehoflames-wordmark*.svg: wordmark only<br>
+      logo/rehoflames-lockup-horizontal*.svg: primary logo<br>
+      logo/rehoflames-lockup-stacked*.svg: stacked logo<br>
+      logo/rehoflames-app-icon.svg · avatar-round.svg · favicon.svg<br>
+      logo/png/: every logo at 512 and 1024 px, plus favicons<br>
+      tokens/tokens.json · tokens/rehoflames.css: colours, fonts<br>
+      fonts/: Libre Caslon Text, Hanken Grotesk (OFL)<br>
+      templates/: post, story, banner, card, letterhead, email signature<br>
+      tools/: scripts that rebuild the logos and exports
+    </div>
+  </div>
+</section>
+
+<footer><div class="wrap" style="display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap">
+  <img src="logo/rehoflames-lockup-horizontal-dark.svg" alt="Rehoflames" style="height:40px">
+  <span>Rehoflames brand identity · v1.0 · December 2026</span>
+</div></footer>
+</body>
+</html>
