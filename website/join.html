@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Register · Rehoflames</title>
+<meta name="description" content="Partner with Rehoflames through prayer, evangelism or resources. Register and take the oath of service.">
+<meta name="theme-color" content="#161B19">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body class="light">
+<a class="skip" href="#form">Skip to the form</a>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><filter id="goo" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur in="SourceGraphic" stdDeviation="7" result="b"/><feColorMatrix in="b" mode="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 22 -9" result="g"/><feComposite in="SourceGraphic" in2="g" operator="atop"/></filter></defs></svg>
+
+<header class="nav solid" id="nav">
+  <div class="wrap">
+    <a class="brand" href="index.html" aria-label="Rehoflames home"><img src="assets/img/rehoflames-lockup-horizontal-dark.svg" alt="Rehoflames" width="148" height="44"></a>
+    <a href="index.html" style="margin-left:auto;color:var(--parchment);text-decoration:none;font-weight:500">← Back to the site</a>
+  </div>
+</header>
+
+<section class="page-head">
+  <div class="wrap">
+    <h1>Registration form</h1>
+    <p>Partner with Rehoflames through prayer, evangelism or resources. Fill in your details, choose how you will serve, and take the oath of service. It takes about five minutes.</p>
+  </div>
+</section>
+
+<main class="reg">
+  <div class="wrap" style="max-width:900px">
+  <form id="form" class="regform" action="api/register.php" method="post" data-ajax novalidate>
+
+    <div class="box">
+      <h2>Personal information</h2>
+      <p class="sub-l">Fields marked * are required.</p>
+      <div class="q" style="margin-top:0">Title</div>
+      <div class="chips">
+        <label><input type="radio" name="title" value="Mr"> Mr</label><label><input type="radio" name="title" value="Mrs"> Mrs</label><label><input type="radio" name="title" value="Miss"> Miss</label><label><input type="radio" name="title" value="Other"> Other</label>
+      </div>
+      <div class="form" style="margin-top:16px">
+        <label class="full" id="titleOtherWrap" hidden>Your title<input name="titleOther" maxlength="60" placeholder="e.g. Pastor, Dr, Evangelist"></label>
+        <label>Surname *<input name="surname" required maxlength="80" autocomplete="family-name"></label>
+        <label>Other names *<input name="otherNames" required maxlength="120" autocomplete="given-name"></label>
+        <label class="full">Home address<input name="address" maxlength="240" autocomplete="street-address"></label>
+        <label>City<input name="city" maxlength="80" autocomplete="address-level2"></label>
+        <label>State<input name="state" maxlength="80" autocomplete="address-level1"></label>
+        <label class="full">Postal address <small>If different from your home address</small><input name="postalAddress" maxlength="240"></label>
+        <label>Phone *<input type="tel" name="phone" required maxlength="40" autocomplete="tel" placeholder="+234"></label>
+        <label>Email<input type="email" name="email" maxlength="200" autocomplete="email"></label>
+      </div>
+      <h3>Bio-data</h3>
+      <div class="q">Sex</div>
+      <div class="chips"><label><input type="radio" name="sex" value="Male"> Male</label><label><input type="radio" name="sex" value="Female"> Female</label></div>
+      <div class="q">Marital status</div>
+      <div class="chips"><label><input type="radio" name="marital" value="Single"> Single</label><label><input type="radio" name="marital" value="Engaged"> Engaged</label><label><input type="radio" name="marital" value="Married"> Married</label><label><input type="radio" name="marital" value="Divorced"> Divorced</label></div>
+      <div class="form" style="margin-top:16px">
+        <label id="childrenWrap" hidden>Number of children<input type="number" name="children" min="0" max="99" inputmode="numeric"></label>
+        <label>Faith<input value="Christianity" readonly></label>
+        <label>Education level <small>For students</small><input name="education" maxlength="120"></label>
+        <label>Profession <small>For job holders</small><input name="profession" maxlength="120"></label>
+        <label class="full">Conviction <small>What has God put in your heart about this work?</small><textarea name="conviction" maxlength="2000"></textarea></label>
+        <label class="full">Calling and giftings<textarea name="calling" maxlength="2000"></textarea></label>
+      </div>
+    </div>
+
+    <div class="box">
+      <h2>How will you serve?</h2>
+      <p class="sub-l">Choose one or more. The questions for each appear below.</p>
+      <div class="svc">
+        <label><b><input type="checkbox" name="services[]" value="Prayer"> Prayer</b><span>Take a watch in the prayer chain.</span></label>
+        <label><b><input type="checkbox" name="services[]" value="Evangelism"> Evangelism</b><span>Go out to reach souls, at home and abroad.</span></label>
+        <label><b><input type="checkbox" name="services[]" value="Resources"> Resources</b><span>Give seeds, donations or support a project.</span></label>
+      </div>
+
+      <div data-for="Prayer" id="prayer" hidden>
+        <h3>Prayer</h3>
+        <div class="q">How often will you pray with us?</div>
+        <div class="chips"><label><input type="radio" name="prayerFrequency" value="Daily"> Daily</label><label><input type="radio" name="prayerFrequency" value="Monthly"> Monthly</label></div>
+        <div class="form" style="margin-top:16px">
+          <label>Start time <small>24-hour clock, Nigeria time (GMT+1)</small><input type="time" name="prayerTime"></label>
+          <label>Duration<select name="prayerDuration"><option value="">Choose</option><option>1 hour</option><option>2 hours</option><option>3 hours</option><option>4 hours</option><option>6 hours</option><option>8 hours</option></select></label>
+          <label>Day(s) <small>e.g. Monday, or 1st and 15th</small><input name="prayerDays" maxlength="120"></label>
+          <label>Month(s) <small>e.g. every month, or January to June</small><input name="prayerMonths" maxlength="120"></label>
+        </div>
+      </div>
+
+      <div data-for="Evangelism" id="evangelism" hidden>
+        <h3>Evangelism</h3>
+        <div class="q">Days of the week</div>
+        <div class="chips"><label><input type="checkbox" name="evDays[]" value="Mon"> Mon</label><label><input type="checkbox" name="evDays[]" value="Tue"> Tue</label><label><input type="checkbox" name="evDays[]" value="Wed"> Wed</label><label><input type="checkbox" name="evDays[]" value="Thu"> Thu</label><label><input type="checkbox" name="evDays[]" value="Fri"> Fri</label><label><input type="checkbox" name="evDays[]" value="Sat"> Sat</label><label><input type="checkbox" name="evDays[]" value="Sun"> Sun</label></div>
+        <div class="form" style="margin-top:16px">
+          <label>Dates of the month <small>e.g. 1st and 15th</small><input name="evDates" maxlength="120"></label>
+          <label>Hours dedicated <small>e.g. 2 hours</small><input name="evHours" maxlength="40"></label>
+        </div>
+        <div class="q">Frequency</div>
+        <div class="chips"><label><input type="radio" name="evFrequency" value="Daily"> Daily</label><label><input type="radio" name="evFrequency" value="Monthly"> Monthly</label><label><input type="radio" name="evFrequency" value="Yearly"> Yearly</label></div>
+        <div class="form" style="margin-top:16px">
+          <label>Location within Nigeria <small>State or town</small><input name="evNigeria" maxlength="120"></label>
+          <label>Elsewhere in Africa <small>Country</small><input name="evAfrica" maxlength="120"></label>
+          <label class="full">Other locations<input name="evOther" maxlength="120"></label>
+        </div>
+        <div class="q">Type of evangelism</div>
+        <div class="chips"><label><input type="checkbox" name="evType[]" value="Mass outreach"> Mass outreach</label><label><input type="checkbox" name="evType[]" value="Crusades"> Crusades</label><label><input type="checkbox" name="evType[]" value="One on one"> One on one</label><label><input type="checkbox" name="evType[]" value="Two by two"> Two by two</label></div>
+        <div class="form" style="margin-top:16px"><label>Team of <small>How many people you will go with</small><input type="number" name="evTeam" min="1" max="99999" inputmode="numeric"></label></div>
+        <div class="q">At a mass outreach, which unit would you like to serve in? Choose one.</div>
+        <div class="chips" id="units"></div>
+      </div>
+
+      <div data-for="Resources" id="resources" hidden>
+        <h3>Resources</h3>
+        <div class="q">Type</div>
+        <div class="chips"><label><input type="radio" name="resType" value="Seed"> Seed</label><label><input type="radio" name="resType" value="Donation"> Donation</label><label><input type="radio" name="resType" value="Project"> Project</label><label><input type="radio" name="resType" value="Commitment"> Commitment</label></div>
+        <div class="form" style="margin-top:16px">
+          <label>Amount (₦) <small>Or its equivalent in Naira</small><input type="number" name="resAmount" min="0" inputmode="decimal"></label>
+          <label>Period of remittance <small>e.g. 12 months</small><input name="resPeriod" maxlength="80"></label>
+        </div>
+        <div class="q">Frequency</div>
+        <div class="chips"><label><input type="radio" name="resFrequency" value="Weekly"> Weekly</label><label><input type="radio" name="resFrequency" value="Monthly"> Monthly</label><label><input type="radio" name="resFrequency" value="Yearly"> Yearly</label></div>
+        <div class="q">Mode of payment</div>
+        <div class="chips"><label><input type="radio" name="resMode" value="Bank transfer"> Bank transfer</label><label><input type="radio" name="resMode" value="Cheque"> Cheque</label><label><input type="radio" name="resMode" value="Cash"> Cash</label></div>
+        <p class="sub-l" style="margin-top:16px">Bank: Access Bank · Obebe Joshua Damola · <b>0790145581</b>. Put your tag code (shown after you submit) in the narration, or use it as the sender's name.</p>
+      </div>
+    </div>
+
+    <div class="box">
+      <h2>Oath of service</h2>
+      <div class="q" style="margin-top:0">How should we confirm your registration?</div>
+      <div class="chips"><label><input type="radio" name="confirmBy" value="Text"> Text</label><label><input type="radio" name="confirmBy" value="Email"> Email</label><label><input type="radio" name="confirmBy" value="Call"> Call</label></div>
+      <h3>Oath of service and allegiance of duty</h3>
+      <p class="oath">I, <em id="oathName">your full name</em>, pledge that all the information I have given is correct to the best of my knowledge. Having read the purpose, mission, vision and core of the ministry, I am fully persuaded that God, through His Spirit, wants me to be a partner. I will fully discharge all that is expected of me based on my calling and gifting, and whatever is required of me based on this form, so help me God. Amen.</p>
+      <div class="chips"><label><input type="checkbox" name="oath" value="yes"> I take this oath *</label></div>
+      <div class="form" style="margin-top:16px">
+        <label>Signature * <small>Type your full name</small><input name="signature" maxlength="160" autocomplete="name"></label>
+        <label>Date<input type="date" name="signedOn"></label>
+      </div>
+      <div class="hp" aria-hidden="true"><label>Leave this empty<input name="website" tabindex="-1" autocomplete="off"></label></div>
+      <div style="display:flex;gap:16px;align-items:center;flex-wrap:wrap;margin-top:24px">
+        <button class="venom" type="submit"><span class="v-label">Submit registration</span></button>
+        <p class="msg" role="status"></p>
+      </div>
+    </div>
+  </form>
+  <div class="done" id="done" hidden role="status">
+    <p style="margin:0 0 6px"><b>Thank you, you're registered.</b> Your tag code is</p>
+    <div class="tagc" id="tagc"></div>
+    <p style="margin:8px 0 0">Use it in the narration when you give, and keep it for your records. We'll be in touch to confirm.</p>
+  </div>
+  </div>
+</main>
+
+<script src="assets/js/main.js" defer></script>
+<script>
+{
+  const UNITS = ['Ushering','Follow-up','Technical','Protocol','Choir','Lighting','Prayer','Transportation','Security','Welfare'];
+  const form = document.getElementById('form');
+  document.getElementById('units').innerHTML = UNITS.map(u => `<label><input type="radio" name="evUnit" value="${u}"> ${u}</label>`).join('');
+  const d = new Date(); form.signedOn.value = d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+  const sync = () => {
+    const svc = new Set([...form.querySelectorAll('input[name="services[]"]:checked')].map(i => i.value));
+    form.querySelectorAll('[data-for]').forEach(el => el.hidden = !svc.has(el.dataset.for));
+    document.getElementById('titleOtherWrap').hidden = !form.querySelector('input[name=title][value=Other]:checked');
+    document.getElementById('childrenWrap').hidden = !form.querySelector('input[name=marital][value=Married]:checked');
+    const nm = [form.surname.value.trim(), form.otherNames.value.trim()].filter(Boolean).join(' ');
+    document.getElementById('oathName').textContent = nm || 'your full name';
+  };
+  form.addEventListener('input', sync); form.addEventListener('change', sync);
+  // arriving from "Pray with us" etc. pre-selects that service
+  const pre = { '#prayer': 'Prayer', '#evangelism': 'Evangelism', '#resources': 'Resources' }[location.hash];
+  if (pre) form.querySelector(`input[value="${pre}"]`).checked = true;
+  sync();
+  // required checks the browser can't express (at least one service, the oath, signature)
+  form.addEventListener('submit', e => {
+    const msg = form.querySelector('.msg');
+    if (!form.checkValidity()) return;   // let the browser point at empty required fields first
+    const fail = !form.querySelector('input[name="services[]"]:checked') ? 'Please choose at least one way to serve.'
+      : !form.oath.checked ? 'Please tick the box to take the oath of service.'
+      : !form.signature.value.trim() ? 'Please type your full name as your signature.' : '';
+    if (fail) { e.preventDefault(); e.stopImmediatePropagation(); msg.className = 'msg bad'; msg.textContent = fail; }
+  }, true);
+  form.addEventListener('rf:sent', e => {
+    document.getElementById('tagc').textContent = e.detail.tag || '';
+    form.hidden = true; const done = document.getElementById('done'); done.hidden = false;
+    done.scrollIntoView({ block: 'center' });
+  });
+}
+</script>
+</body>
+</html>
