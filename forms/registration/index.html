@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rehoflames registration form</title>
+<meta name="claude:search" content="An online registration form for partners of Rehoflames, a Christian ministry. People enter their details, choose to serve through prayer, evangelism or resources, and sign an oath of service. The owner sees all registrations in a table and can approve them. A sign-up or membership form.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+  --bg:light-dark(#F8F4EC,#161B19);--card:light-dark(#fff,#211f1c);--ink:light-dark(#2A2623,#EFE7DA);
+  --mute:light-dark(#6b625b,#A9AAA4);--line:light-dark(#E5DCCD,#3a342f);--field:light-dark(#fff,#161B19);
+  --ember:#B8441E;--accent:light-dark(#B8441E,#E0662B);--clay:light-dark(#7A2E14,#E9A54B);--glow:#E9A54B;
+  --altar:linear-gradient(100deg,#161B19 0%,#3A2416 38%,#7A3614 72%,#A24A12 100%)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Hanken Grotesk","Helvetica Neue",Arial,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Libre Caslon Text",Georgia,serif;line-height:1.1;margin:0}
+.hero{background:var(--altar);color:#EFE7DA;padding:56px 20px 64px}
+.hero .in,.wrap{max-width:860px;margin:0 auto}
+.logo{display:flex;align-items:center;gap:14px}
+.logo svg{height:64px;width:auto}
+.logo b{font-family:"Libre Caslon Text",Georgia,serif;font-size:40px}
+.hero h1{font-size:clamp(32px,6vw,50px);margin:36px 0 12px}
+.hero p{max-width:60ch;margin:0;color:#ddd6cb}
+.wrap{padding:0 16px 80px}
+.note{margin:-28px 0 0;position:relative;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 20px;font-size:15px}
+.note:empty{display:none}
+.note.ok{border-color:#3f7a4c}
+.note.warn{border-color:var(--accent)}
+.note strong{color:var(--accent)}
+section{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:28px 24px;margin-top:24px}
+section h2{font-size:28px;color:var(--accent);margin-bottom:4px}
+section > p{color:var(--mute);margin:0 0 18px;font-size:15px}
+h3{font-size:20px;margin:26px 0 12px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 18px}
+.full{grid-column:1/-1}
+@media(max-width:600px){.grid{grid-template-columns:1fr}section{padding:22px 16px}}
+label.f{display:flex;flex-direction:column;gap:6px;font-weight:600;font-size:14px}
+label.f small{font-weight:400;color:var(--mute)}
+input[type=text],input[type=email],input[type=tel],input[type=number],input[type=time],input[type=date],select,textarea{
+  font:inherit;font-size:16px;color:var(--ink);background:var(--field);border:1px solid var(--line);border-radius:8px;padding:11px 12px;min-height:44px;width:100%}
+textarea{min-height:96px;resize:vertical}
+input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-visible,.chips label:focus-within{outline:2px solid var(--accent);outline-offset:2px}
+.q{font-weight:600;font-size:14px;margin-bottom:8px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips label{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:8px 14px;border:1px solid var(--line);border-radius:999px;background:var(--field);cursor:pointer;font-size:15px}
+.chips input{accent-color:var(--ember);width:18px;height:18px;margin:0}
+.chips label:has(input:checked){border-color:var(--accent);background:light-dark(#fbeee6,#3a2416)}
+.svc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+@media(max-width:600px){.svc{grid-template-columns:1fr}}
+.svc label{display:block;border:1px solid var(--line);border-radius:12px;padding:16px;cursor:pointer;background:var(--field)}
+.svc label:has(input:checked){border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
+.svc b{display:flex;align-items:center;gap:10px;font-family:"Libre Caslon Text",Georgia,serif;font-size:20px}
+.svc input{accent-color:var(--ember);width:18px;height:18px;margin:0}
+.svc span{display:block;color:var(--mute);font-size:14px;margin-top:6px}
+.bank{border:1px dashed var(--line);border-radius:10px;padding:14px 16px;font-size:15px}
+.bank div{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:4px 0}
+.bank dt{color:var(--mute)}
+.oath{font-family:"Libre Caslon Text",Georgia,serif;font-size:18px;line-height:1.6}
+.oath em{font-style:normal;font-weight:700;color:var(--accent)}
+.err{color:#c0392b;font-size:14px;margin-top:12px}
+.btn{font:inherit;font-weight:700;font-size:17px;min-height:48px;padding:12px 28px;border:0;border-radius:999px;background:var(--ember);color:#fff;cursor:pointer}
+.btn:disabled{opacity:.55;cursor:default}
+.btn.sec{background:transparent;color:var(--accent);border:1px solid var(--accent);font-size:15px;min-height:44px;padding:8px 18px}
+.actions{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin-top:24px}
+.status{color:var(--mute);font-size:14px}
+.tag{font-family:ui-monospace,Menlo,monospace;font-weight:700;letter-spacing:.06em;color:var(--accent)}
+[hidden]{display:none!important}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:13px;color:var(--mute);font-weight:600}
+td .btn.sec{min-height:36px;padding:4px 12px;font-size:13px}
+.pill{display:inline-block;padding:2px 10px;border-radius:999px;font-size:12px;font-weight:600;background:light-dark(#f3e6d8,#3a2416);color:var(--clay)}
+.pill.ok{background:light-dark(#e3f0e5,#1f3324);color:light-dark(#2f5d3a,#8fd19e)}
+footer{text-align:center;color:var(--mute);font-size:13px;margin-top:40px}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;color:var(--mute)}.stack td:empty{display:none}}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="in">
+    <div class="logo" aria-label="Rehoflames">
+      <svg viewBox="200 123 687 1117" aria-hidden="true"><path fill="#B8441E" d="M632,128 C655,260 675,410 748,560 C825,700 885,800 882,930 C878,1100 740,1235 545,1235 C350,1235 205,1110 205,900 C205,740 290,600 345,500 C370,455 385,430 392,408 C410,470 400,530 375,600 C345,690 318,760 322,840 C326,905 355,945 398,960 C385,900 378,840 382,760 C386,660 405,605 440,570 C470,640 510,720 560,790 C610,860 640,910 642,972 C690,930 710,860 705,780 C700,700 670,640 625,598 C605,625 602,670 590,698 C575,700 545,650 520,600 C495,545 495,470 512,380 C540,280 590,190 632,128 Z"/></svg>
+      <b>Rehoflames</b>
+    </div>
+    <h1>Registration form</h1>
+    <p>Partner with Rehoflames through prayer, evangelism or resources. Fill in your details, choose how you will serve, and sign the oath of service. It takes about five minutes.</p>
+  </div>
+</header>
+
+<main class="wrap">
+  <div id="note" class="note" role="status" aria-live="polite"></div>
+
+  <form id="form" novalidate>
+    <!-- PERSONAL -->
+    <section>
+      <h2>Personal information</h2>
+      <p>Fields marked * are required.</p>
+      <div class="q">Title</div>
+      <div class="chips">
+        <label><input type="radio" name="title" value="Mr"> Mr</label>
+        <label><input type="radio" name="title" value="Mrs"> Mrs</label>
+        <label><input type="radio" name="title" value="Miss"> Miss</label>
+        <label><input type="radio" name="title" value="Other"> Other</label>
+      </div>
+      <div class="grid" style="margin-top:16px">
+        <label class="f full" id="titleOtherWrap" hidden>Your title <input type="text" name="titleOther" id="titleOther" placeholder="e.g. Pastor, Dr, Evangelist"></label>
+        <label class="f">Surname * <input type="text" name="surname" id="surname" required autocomplete="family-name"></label>
+        <label class="f">Other names * <input type="text" name="otherNames" id="otherNames" required autocomplete="given-name"></label>
+        <label class="f full">Home address <input type="text" name="address" id="address" autocomplete="street-address"></label>
+        <label class="f">City <input type="text" name="city" id="city" autocomplete="address-level2"></label>
+        <label class="f">State <input type="text" name="state" id="state" autocomplete="address-level1"></label>
+        <label class="f full">Postal address <small>If different from your home address</small><input type="text" name="postalAddress" id="postalAddress"></label>
+      </div>
+
+      <h3>Contact</h3>
+      <div class="grid">
+        <label class="f">Phone * <input type="tel" name="phone" id="phone" required autocomplete="tel" placeholder="+234"></label>
+        <label class="f">Email <input type="email" name="email" id="email" autocomplete="email"></label>
+      </div>
+
+      <h3>Bio-data</h3>
+      <div class="q">Sex</div>
+      <div class="chips">
+        <label><input type="radio" name="sex" value="Male"> Male</label>
+        <label><input type="radio" name="sex" value="Female"> Female</label>
+      </div>
+      <div class="q" style="margin-top:16px">Marital status</div>
+      <div class="chips">
+        <label><input type="radio" name="marital" value="Single"> Single</label>
+        <label><input type="radio" name="marital" value="Engaged"> Engaged</label>
+        <label><input type="radio" name="marital" value="Married"> Married</label>
+        <label><input type="radio" name="marital" value="Divorced"> Divorced</label>
+      </div>
+      <div class="grid" style="margin-top:16px">
+        <label class="f" id="childrenWrap" hidden>Number of children <input type="number" name="children" id="children" min="0" inputmode="numeric"></label>
+        <label class="f">Faith <input type="text" value="Christianity" readonly aria-readonly="true"></label>
+        <label class="f">Education level <small>For students</small><input type="text" name="education" id="education"></label>
+        <label class="f">Profession <small>For job holders</small><input type="text" name="profession" id="profession"></label>
+        <label class="f full">Conviction <small>What has God put in your heart about this work?</small><textarea name="conviction" id="conviction"></textarea></label>
+        <label class="f full">Calling and giftings <textarea name="calling" id="calling"></textarea></label>
+      </div>
+    </section>
+
+    <!-- SERVICES -->
+    <section>
+      <h2>How will you serve?</h2>
+      <p>Choose one or more. The questions for each appear below.</p>
+      <div class="svc">
+        <label><b><input type="checkbox" name="services" value="Prayer"> Prayer</b><span>Join the prayer workforce on a set time and shift.</span></label>
+        <label><b><input type="checkbox" name="services" value="Evangelism"> Evangelism</b><span>Go out to reach souls, at home and abroad.</span></label>
+        <label><b><input type="checkbox" name="services" value="Resources"> Resources</b><span>Give seeds, donations or support a project.</span></label>
+      </div>
+
+      <div data-for="Prayer" hidden>
+        <h3>Prayer</h3>
+        <div class="q">How often will you pray with us?</div>
+        <div class="chips">
+          <label><input type="radio" name="prayerFrequency" value="Daily"> Daily</label>
+          <label><input type="radio" name="prayerFrequency" value="Monthly"> Monthly</label>
+        </div>
+        <div class="grid" style="margin-top:16px">
+          <label class="f">Start time <small>24-hour clock, Nigeria time (GMT+1)</small><input type="time" name="prayerTime" id="prayerTime"></label>
+          <label class="f">Duration
+            <select name="prayerDuration" id="prayerDuration"><option value="">Choose</option><option>1 hour</option><option>2 hours</option><option>3 hours</option><option>4 hours</option><option>6 hours</option><option>8 hours</option></select></label>
+          <label class="f">Day(s) <small>e.g. Monday, or 1st and 15th</small><input type="text" name="prayerDays" id="prayerDays"></label>
+          <label class="f">Month(s) <small>e.g. every month, or January to June</small><input type="text" name="prayerMonths" id="prayerMonths"></label>
+        </div>
+      </div>
+
+      <div data-for="Evangelism" hidden>
+        <h3>Evangelism</h3>
+        <div class="q">Days of the week</div>
+        <div class="chips">
+          <label><input type="checkbox" name="evDays" value="Mon"> Mon</label><label><input type="checkbox" name="evDays" value="Tue"> Tue</label><label><input type="checkbox" name="evDays" value="Wed"> Wed</label><label><input type="checkbox" name="evDays" value="Thu"> Thu</label><label><input type="checkbox" name="evDays" value="Fri"> Fri</label><label><input type="checkbox" name="evDays" value="Sat"> Sat</label><label><input type="checkbox" name="evDays" value="Sun"> Sun</label>
+        </div>
+        <div class="grid" style="margin-top:16px">
+          <label class="f">Dates of the month <small>e.g. 1st and 15th</small><input type="text" name="evDates" id="evDates"></label>
+          <label class="f">Hours dedicated <small>e.g. 2 hours</small><input type="text" name="evHours" id="evHours"></label>
+        </div>
+        <div class="q" style="margin-top:16px">Frequency</div>
+        <div class="chips">
+          <label><input type="radio" name="evFrequency" value="Daily"> Daily</label>
+          <label><input type="radio" name="evFrequency" value="Monthly"> Monthly</label>
+          <label><input type="radio" name="evFrequency" value="Yearly"> Yearly</label>
+        </div>
+        <div class="grid" style="margin-top:16px">
+          <label class="f">Location within Nigeria <small>State or town</small><input type="text" name="evNigeria" id="evNigeria"></label>
+          <label class="f">Elsewhere in Africa <small>Country</small><input type="text" name="evAfrica" id="evAfrica"></label>
+          <label class="f full">Other locations <input type="text" name="evOther" id="evOther"></label>
+        </div>
+        <div class="q" style="margin-top:16px">Type of evangelism</div>
+        <div class="chips">
+          <label><input type="checkbox" name="evType" value="Mass outreach"> Mass outreach</label>
+          <label><input type="checkbox" name="evType" value="Crusades"> Crusades</label>
+          <label><input type="checkbox" name="evType" value="One on one"> One on one</label>
+          <label><input type="checkbox" name="evType" value="Two by two"> Two by two</label>
+        </div>
+        <div class="grid" style="margin-top:16px">
+          <label class="f">Team of <small>How many people you will go with</small><input type="number" name="evTeam" id="evTeam" min="1" inputmode="numeric"></label>
+        </div>
+        <div class="q" style="margin-top:16px">At a mass outreach, which unit would you like to serve in? Choose one.</div>
+        <div class="chips" id="units"></div>
+      </div>
+
+      <div data-for="Resources" hidden>
+        <h3>Resources</h3>
+        <div class="q">Type</div>
+        <div class="chips">
+          <label><input type="radio" name="resType" value="Seed"> Seed</label>
+          <label><input type="radio" name="resType" value="Donation"> Donation</label>
+          <label><input type="radio" name="resType" value="Project"> Project</label>
+          <label><input type="radio" name="resType" value="Commitment"> Commitment</label>
+        </div>
+        <div class="grid" style="margin-top:16px">
+          <label class="f">Amount (₦) <small>Or its equivalent in Naira</small><input type="number" name="resAmount" id="resAmount" min="0" inputmode="decimal"></label>
+          <label class="f">Period of remittance <small>e.g. 12 months, or until further notice</small><input type="text" name="resPeriod" id="resPeriod"></label>
+        </div>
+        <div class="q" style="margin-top:16px">Frequency</div>
+        <div class="chips">
+          <label><input type="radio" name="resFrequency" value="Weekly"> Weekly</label>
+          <label><input type="radio" name="resFrequency" value="Monthly"> Monthly</label>
+          <label><input type="radio" name="resFrequency" value="Yearly"> Yearly</label>
+        </div>
+        <div class="q" style="margin-top:16px">Mode of payment</div>
+        <div class="chips">
+          <label><input type="radio" name="resMode" value="Bank transfer"> Bank transfer</label>
+          <label><input type="radio" name="resMode" value="Cheque"> Cheque</label>
+          <label><input type="radio" name="resMode" value="Cash"> Cash</label>
+        </div>
+        <h3>Bank details</h3>
+        <div id="banks" class="grid"></div>
+        <p class="status" style="margin-top:12px">Put your tag code (shown after you submit) in the narration, or use it as the sender's name, so we can match your gift to you.</p>
+      </div>
+    </section>
+
+    <!-- CONFIRMATION + OATH -->
+    <section>
+      <h2>Oath of service</h2>
+      <div class="q">How should we confirm your registration?</div>
+      <div class="chips">
+        <label><input type="radio" name="confirmBy" value="Text"> Text</label>
+        <label><input type="radio" name="confirmBy" value="Email"> Email</label>
+        <label><input type="radio" name="confirmBy" value="Call"> Call</label>
+      </div>
+      <h3>Oath of service and allegiance of duty</h3>
+      <p class="oath">I, <em id="oathName">your full name</em>, pledge that all the information I have given is correct to the best of my knowledge. Having read the purpose, mission, vision and core of the ministry, I am fully persuaded that God, through His Spirit, wants me to be a partner. I will fully discharge all that is expected of me based on my calling and gifting, and whatever is required of me based on this form, so help me God. Amen.</p>
+      <div class="chips"><label><input type="checkbox" name="oath" id="oath" value="yes"> I take this oath *</label></div>
+      <div class="grid" style="margin-top:16px">
+        <label class="f">Signature <small>Type your full name</small><input type="text" name="signature" id="signature" autocomplete="name"></label>
+        <label class="f">Date <input type="date" name="signedOn" id="signedOn"></label>
+      </div>
+      <div id="err" class="err" role="alert"></div>
+      <div class="actions">
+        <button class="btn" id="submit" type="submit">Submit registration</button>
+        <span class="status" id="saveStatus"></span>
+      </div>
+    </section>
+  </form>
+
+  <!-- ADMIN -->
+  <section id="admin" hidden>
+    <h2>Registrations</h2>
+    <p>Only you and editors of this page see this list. Approve a registration once the minister-in-charge has signed it off.</p>
+    <div class="actions" style="margin:0 0 12px">
+      <span class="status" id="count"></span>
+      <button class="btn sec" id="copyCsv" type="button">Copy all as CSV</button>
+    </div>
+    <div class="scroll"><table class="stack"><thead><tr><th>Name</th><th>Phone</th><th>Serving in</th><th>Tag</th><th>Registered</th><th>Status</th><th></th></tr></thead><tbody id="rows"></tbody></table></div>
+  </section>
+
+  <footer>Rehoflames · Your details are kept in this page's database and seen only by the ministry's administrators.</footer>
+</main>
+
+<script>
+{
+const UNITS = ["Ushering","Follow-up","Technical","Protocol","Choir","Lighting","Prayer","Transportation","Security","Welfare"];
+// Bank accounts shown in the Resources section. An account appears only when its number is filled in.
+const BANKS = [
+  {name:"Rehoflames", number:"", bank:"GTBank"},
+  {name:"Obebe Joshua Damola", number:"0790145581", bank:"Access Bank"}
+];
+const FIELDS = ["title","titleOther","surname","otherNames","address","city","state","postalAddress","phone","email","sex","marital","children","education","profession","conviction","calling","services","prayerFrequency","prayerTime","prayerDuration","prayerDays","prayerMonths","evDays","evDates","evHours","evFrequency","evNigeria","evAfrica","evOther","evType","evTeam","evUnit","resType","resAmount","resPeriod","resFrequency","resMode","confirmBy","oath","signature","signedOn"];
+const MULTI = new Set(["services","evDays","evType"]);
+
+const $ = s => document.querySelector(s);
+const form = $("#form");
+const esc = v => String(v ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const today = () => { const d = new Date(); return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0"); };
+const note = (html, cls) => { const n = $("#note"); n.className = "note " + (cls||""); n.innerHTML = html; };
+
+$("#units").innerHTML = UNITS.map(u => `<label><input type="radio" name="evUnit" value="${u}"> ${u}</label>`).join("");
+const shown = BANKS.filter(b => b.number);
+$("#banks").innerHTML = shown.map(b => `<dl class="bank"><div><dt>Account name</dt><dd>${esc(b.name)}</dd></div><div><dt>Account number</dt><dd><b>${esc(b.number)}</b></dd></div><div><dt>Bank</dt><dd>${esc(b.bank)}</dd></div></dl>`).join("");
+$("#signedOn").value = today();
+
+function sync() {
+  const svc = new Set([...form.querySelectorAll('input[name=services]:checked')].map(i => i.value));
+  form.querySelectorAll("[data-for]").forEach(el => el.hidden = !svc.has(el.dataset.for));
+  $("#titleOtherWrap").hidden = !form.querySelector('input[name=title][value=Other]:checked');
+  $("#childrenWrap").hidden = !form.querySelector('input[name=marital][value=Married]:checked');
+  const nm = [$("#surname").value.trim(), $("#otherNames").value.trim()].filter(Boolean).join(" ");
+  $("#oathName").textContent = nm || "your full name";
+}
+form.addEventListener("input", sync);
+form.addEventListener("change", sync);
+
+function read() {
+  const fd = new FormData(form), o = {};
+  for (const k of FIELDS) o[k] = MULTI.has(k) ? fd.getAll(k) : (fd.get(k) ?? "");
+  o.oath = o.oath === "yes";
+  return o;
+}
+function fill(o) {
+  for (const k of FIELDS) {
+    const els = form.querySelectorAll(`[name="${k}"]`);
+    if (!els.length || o[k] == null) continue;
+    els.forEach(el => {
+      if (el.type === "checkbox" || el.type === "radio") {
+        el.checked = k === "oath" ? !!o[k] : (Array.isArray(o[k]) ? o[k].includes(el.value) : o[k] === el.value);
+      } else el.value = o[k];
+    });
+  }
+  sync();
+}
+
+const newTag = () => { const a = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789"; let t = "RF-"; const r = crypto.getRandomValues(new Uint8Array(5)); for (const x of r) t += a[x % a.length]; return t; };
+
+let db = null, uid = null, mine = null, ready = false;
+
+function validate(o) {
+  if (!o.surname.trim() || !o.otherNames.trim()) return "Please enter your surname and other names.";
+  if (!o.phone.trim()) return "Please enter a phone number.";
+  if (!o.services.length) return "Please choose at least one way to serve: prayer, evangelism or resources.";
+  if (!o.oath) return "Please tick the box to take the oath of service.";
+  if (!o.signature.trim()) return "Please type your full name as your signature.";
+  return "";
+}
+
+form.addEventListener("submit", async e => {
+  e.preventDefault();
+  const o = read(), msg = validate(o);
+  $("#err").textContent = msg;
+  if (msg) return;
+  if (!ready) { $("#err").textContent = "The form can't be saved here yet. Sign in to claude.ai and open this page again."; return; }
+  const btn = $("#submit"); btn.disabled = true; $("#saveStatus").textContent = "Saving…";
+  const now = new Date().toISOString();
+  const rec = { ...o, uid, tag: mine?.tag || newTag(), status: mine?.status || "Pending", approvedOn: mine?.approvedOn || "", submittedAt: mine?.submittedAt || now, updatedAt: now };
+  try {
+    await db.doc("registrations/" + uid).set(rec);
+    const first = !mine; mine = rec;
+    $("#saveStatus").textContent = "";
+    note(`<strong>${first ? "Thank you, you're registered." : "Your registration is updated."}</strong> Your tag code is <span class="tag">${esc(rec.tag)}</span>. Use it when you give, and keep it for your records. We'll confirm by ${esc((rec.confirmBy || "phone").toLowerCase())}.`, "ok");
+    btn.textContent = "Update registration";
+    window.scrollTo({ top: 0, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+  } catch (err) {
+    $("#saveStatus").textContent = "";
+    $("#err").textContent = "Your registration couldn't be saved. Check your connection and try again.";
+  } finally { btn.disabled = false; }
+});
+
+// ---- admin view ----
+let regs = [];
+const COLS = [["tag","Tag"],["status","Status"],["submittedAt","Registered"],["title","Title"],["titleOther","Other title"],["surname","Surname"],["otherNames","Other names"],["phone","Phone"],["email","Email"],["address","Address"],["city","City"],["state","State"],["postalAddress","Postal address"],["sex","Sex"],["marital","Marital status"],["children","Children"],["education","Education"],["profession","Profession"],["conviction","Conviction"],["calling","Calling and giftings"],["services","Services"],["prayerFrequency","Prayer frequency"],["prayerTime","Prayer time"],["prayerDuration","Prayer duration"],["prayerDays","Prayer days"],["prayerMonths","Prayer months"],["evDays","Evangelism days"],["evDates","Evangelism dates"],["evHours","Evangelism hours"],["evFrequency","Evangelism frequency"],["evNigeria","Location Nigeria"],["evAfrica","Location Africa"],["evOther","Location other"],["evType","Evangelism type"],["evTeam","Team of"],["evUnit","Outreach unit"],["resType","Resource type"],["resAmount","Amount (NGN)"],["resFrequency","Giving frequency"],["resPeriod","Period of remittance"],["resMode","Payment mode"],["confirmBy","Confirm by"],["signature","Signature"],["signedOn","Signed on"],["approvedOn","Approved on"]];
+const fmtDate = s => s ? new Date(s).toLocaleDateString(undefined, { day: "numeric", month: "short", year: "numeric" }) : "";
+
+function renderAdmin() {
+  $("#count").textContent = regs.length === 1 ? "1 registration" : regs.length + " registrations";
+  $("#rows").innerHTML = regs.length ? regs.map((r, i) => `<tr>
+    <td data-l="Name"><b>${esc([r.title === "Other" ? r.titleOther : r.title, r.surname, r.otherNames].filter(Boolean).join(" "))}</b></td>
+    <td data-l="Phone">${esc(r.phone)}</td>
+    <td data-l="Serving in">${esc((r.services || []).join(", "))}</td>
+    <td data-l="Tag"><span class="tag">${esc(r.tag)}</span></td>
+    <td data-l="Registered">${esc(fmtDate(r.submittedAt))}</td>
+    <td data-l="Status"><span class="pill ${r.status === "Approved" ? "ok" : ""}">${esc(r.status || "Pending")}</span></td>
+    <td data-l="">${r.status === "Approved" ? "" : `<button class="btn sec" type="button" data-approve="${i}">Approve</button>`}</td></tr>`).join("")
+    : `<tr><td colspan="7" class="status">No registrations yet. They'll appear here as people submit the form.</td></tr>`;
+}
+$("#rows").addEventListener("click", async e => {
+  const b = e.target.closest("[data-approve]"); if (!b) return;
+  const r = regs[+b.dataset.approve]; b.disabled = true;
+  try { await db.doc("registrations/" + r._id).update({ status: "Approved", approvedOn: today() }); }
+  catch { b.disabled = false; b.textContent = "Try again"; }
+});
+$("#copyCsv").addEventListener("click", async () => {
+  const cell = v => { const s = Array.isArray(v) ? v.join("; ") : String(v ?? ""); return /[",\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s; };
+  const csv = [COLS.map(c => c[1]).join(","), ...regs.map(r => COLS.map(c => cell(r[c[0]])).join(","))].join("\n");
+  const b = $("#copyCsv");
+  try { await navigator.clipboard.writeText(csv); b.textContent = "Copied"; } catch { b.textContent = "Couldn't copy"; }
+  setTimeout(() => b.textContent = "Copy all as CSV", 2000);
+});
+
+// ---- connect ----
+const timer = setTimeout(() => { if (!ready) note("Still connecting… You can keep filling in the form.", "warn"); }, 10000);
+(async () => {
+  const [d, user] = await Promise.all([window.claude?.use("db"), window.claude?.use("user")]);
+  if (!d || !user) { clearTimeout(timer); note("<strong>Sign in to submit.</strong> You can fill in the form, but you need to be signed in to claude.ai to send it.", "warn"); return; }
+  db = d;
+  try {
+    uid = await user.id();
+    const snap = await db.doc("registrations/" + uid).get();
+    if (snap.exists) {
+      mine = snap.data(); fill(mine);
+      $("#submit").textContent = "Update registration";
+      note(`<strong>You're already registered.</strong> Your tag code is <span class="tag">${esc(mine.tag)}</span>. Change anything below and press Update.`, "ok");
+    } else note("");
+    ready = true;
+  } catch { note("Couldn't load your registration. Check your connection and reload the page.", "warn"); }
+  clearTimeout(timer);
+  if ((await user.isOwner()) || (await user.canEdit())) {
+    $("#admin").hidden = false; renderAdmin();
+    db.collection("registrations").onSnapshot(s => {
+      regs = s.docs.map(x => { const v = x.data(); return { ...v, _id: v.uid || x.id }; }).sort((a, b) => String(b.submittedAt).localeCompare(String(a.submittedAt)));
+      renderAdmin();
+    }, () => { $("#count").textContent = "Couldn't load registrations."; });
+  }
+})();
+sync();
+}
+</script>
+</body>
+</html>
