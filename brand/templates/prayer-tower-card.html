@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<!-- Rehoflames Prayer Tower card, 1080 x 1350 (portrait post; prints well at 4 x 5 in).
+     Six 4-hour watches, 30 minutes of prayer in each. Edit the focus list below.
+     Render: node brand/tools/render.js brand/templates/prayer-tower-card.html out.png 1080 1350 -->
+<html><head><meta charset="utf-8"><title>Rehoflames Prayer Tower card</title>
+<link rel="stylesheet" href="../tokens/rehoflames.css">
+<style>
+  html,body{margin:0}
+  .card{width:1080px;height:1350px;box-sizing:border-box;padding:84px 88px 80px;background:var(--rf-altar);
+        color:var(--rf-parchment);font-family:var(--rf-font-text);position:relative;overflow:hidden;
+        display:flex;flex-direction:column}
+  .card > *{position:relative;z-index:2}
+  .top{display:flex;align-items:center;gap:22px}
+  .top img{height:64px}
+  .kick{font-weight:600;font-size:20px;letter-spacing:.34em;text-transform:uppercase;color:var(--rf-glow)}
+  h1{font-family:var(--rf-font-display);font-weight:700;font-size:92px;line-height:1;margin:46px 0 18px;color:#fff;letter-spacing:-.01em}
+  .lede{font-size:27px;line-height:1.45;color:#DCD3C4;max-width:880px;margin:0}
+  .lede b{color:#fff;font-weight:600}
+
+  .mid{display:flex;align-items:center;gap:56px;margin-top:54px}
+  .dial{flex:0 0 360px;height:360px}
+  .dial text{font-family:var(--rf-font-text)}
+  .watches{flex:1;list-style:none;margin:0;padding:0;border-top:1px solid rgba(239,231,218,.18)}
+  .watches li{display:grid;grid-template-columns:54px 1fr auto;align-items:baseline;padding:15px 0;
+              border-bottom:1px solid rgba(239,231,218,.18)}
+  .watches .n{font-family:var(--rf-font-display);font-weight:700;font-size:30px;color:var(--rf-glow)}
+  .watches .t{font-size:27px;font-weight:500;color:#fff;font-variant-numeric:tabular-nums}
+  .watches .m{font-size:17px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--rf-smoke)}
+
+  .focus{margin-top:auto}
+  .focus h2{font-weight:600;font-size:20px;letter-spacing:.34em;text-transform:uppercase;color:var(--rf-glow);margin:0 0 20px}
+  .fgrid{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+  .f{background:rgba(22,27,25,.42);border:1px solid rgba(233,165,75,.32);border-radius:18px;padding:26px 28px}
+  .f span{display:block;font-family:var(--rf-font-display);font-weight:700;font-size:22px;color:var(--rf-glow);margin-bottom:10px}
+  .f b{display:block;font-family:var(--rf-font-display);font-weight:700;font-size:38px;line-height:1.1;color:#fff}
+
+  .foot{display:flex;justify-content:space-between;align-items:center;margin-top:44px}
+  .verse{font-family:var(--rf-font-display);font-style:italic;font-size:20px;color:#DCD3C4;
+         font-variant-ligatures:no-common-ligatures}
+  .verse small{font-family:var(--rf-font-text);font-style:normal;font-weight:600;font-size:15px;letter-spacing:.24em;
+               text-transform:uppercase;color:var(--rf-glow);margin-left:12px}
+  .foot img{height:32px}
+  .tz{font-size:16px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--rf-smoke);margin:16px 0 0}
+</style></head>
+<body>
+<div class="card rf-grain">
+  <div class="top">
+    <img src="../logo/rehoflames-mark.svg" alt="">
+    <span class="kick">The Watch Tower</span>
+  </div>
+
+  <h1>Prayer Tower</h1>
+  <p class="lede">Six watches keep the altar burning day and night. <b>Thirty minutes of prayer in every watch</b>: three hours a day, never broken.</p>
+
+  <div class="mid">
+    <svg class="dial" id="dial" viewBox="-180 -180 360 360" aria-hidden="true"></svg>
+    <ol class="watches">
+      <li><span class="n">1</span><span class="t">00:00 – 04:00</span><span class="m">30 min</span></li>
+      <li><span class="n">2</span><span class="t">04:00 – 08:00</span><span class="m">30 min</span></li>
+      <li><span class="n">3</span><span class="t">08:00 – 12:00</span><span class="m">30 min</span></li>
+      <li><span class="n">4</span><span class="t">12:00 – 16:00</span><span class="m">30 min</span></li>
+      <li><span class="n">5</span><span class="t">16:00 – 20:00</span><span class="m">30 min</span></li>
+      <li><span class="n">6</span><span class="t">20:00 – 24:00</span><span class="m">30 min</span></li>
+    </ol>
+  </div>
+  <p class="tz" style="text-align:right">All times Nigeria time (WAT)</p>
+
+  <div class="focus">
+    <h2>Prayer focus</h2>
+    <div class="fgrid">
+      <div class="f"><span>01</span><b>For God’s Mandate</b></div>
+      <div class="f"><span>02</span><b>For Ministers</b></div>
+    </div>
+  </div>
+
+  <div class="foot">
+    <div class="verse">“The fire shall ever be burning upon the altar.”<small>Lev 6:13</small></div>
+    <img src="../logo/rehoflames-wordmark-parchment.svg" alt="Rehoflames">
+  </div>
+</div>
+<script>
+// 24-hour dial: six 4-hour watches, each with its 30-minute prayer slot lit in ember.
+(function () {
+  const s = document.getElementById('dial'), NS = 'http://www.w3.org/2000/svg';
+  const R = 150, pt = (deg, r) => { const a = (deg - 90) * Math.PI / 180; return [r * Math.cos(a), r * Math.sin(a)]; };
+  const arc = (a0, a1, r) => { const [x0, y0] = pt(a0, r), [x1, y1] = pt(a1, r);
+    return `M${x0} ${y0} A${r} ${r} 0 ${a1 - a0 > 180 ? 1 : 0} 1 ${x1} ${y1}`; };
+  const el = (n, at) => { const e = document.createElementNS(NS, n); for (const k in at) e.setAttribute(k, at[k]); s.appendChild(e); return e; };
+  for (let w = 0; w < 6; w++) {
+    const a0 = w * 60;
+    el('path', { d: arc(a0 + 1.5, a0 + 58.5, R), fill: 'none', stroke: 'rgba(239,231,218,.22)', 'stroke-width': 14, 'stroke-linecap': 'round' });
+    el('path', { d: arc(a0 + 1.5, a0 + 9, R), fill: 'none', stroke: '#E9A54B', 'stroke-width': 22, 'stroke-linecap': 'round' });
+    const [tx, ty] = pt(a0 + 30, R - 44);
+    el('text', { x: tx, y: ty + 9, 'text-anchor': 'middle', 'font-size': 26, 'font-weight': 600, fill: '#EFE7DA' }).textContent = w + 1;
+  }
+  el('text', { x: 0, y: -6, 'text-anchor': 'middle', 'font-size': 58, 'font-weight': 700, fill: '#fff',
+               style: 'font-family:var(--rf-font-display)' }).textContent = '3 hrs';
+  el('text', { x: 0, y: 30, 'text-anchor': 'middle', 'font-size': 16, 'font-weight': 600, fill: '#A9AAA4',
+               'letter-spacing': '4' }).textContent = 'EVERY DAY';
+})();
+</script>
+</body></html>
