@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<!-- Rehoflames: Introduction to the Watch Tower. 1240 x 1754 (A4 portrait at 150 dpi).
+     Companion to prayer-tower-card.html.
+     Render: node brand/tools/render.js brand/templates/watch-tower-intro.html out.png 1240 1754 -->
+<html><head><meta charset="utf-8"><title>Introduction to the Watch Tower</title>
+<link rel="stylesheet" href="../tokens/rehoflames.css">
+<style>
+  html,body{margin:0}
+  .page{width:1240px;height:1754px;box-sizing:border-box;padding:96px 104px 84px;background:var(--rf-altar);
+        color:#DCD3C4;font-family:var(--rf-font-text);position:relative;overflow:hidden;display:flex;flex-direction:column}
+  .page > *{position:relative;z-index:2}
+  .top{display:flex;align-items:center;justify-content:space-between}
+  .top .l{display:flex;align-items:center;gap:22px}
+  .top img{height:66px}
+  .kick{font-weight:600;font-size:20px;letter-spacing:.34em;text-transform:uppercase;color:var(--rf-glow)}
+  .tag{font-weight:600;font-size:16px;letter-spacing:.24em;text-transform:uppercase;color:var(--rf-smoke)}
+  h1{font-family:var(--rf-font-display);font-weight:700;font-size:96px;line-height:1;margin:48px 0 0;color:#fff;letter-spacing:-.015em}
+  h1 i{font-style:italic;font-weight:400;color:var(--rf-glow);font-variant-ligatures:no-common-ligatures}
+  .lede{font-size:29px;line-height:1.5;color:#EFE7DA;margin:34px 0 0;max-width:960px}
+  .lede b{color:#fff;font-weight:600}
+
+  .cols{display:grid;grid-template-columns:1fr 1fr;gap:56px;margin:44px 0 44px;padding-top:40px;border-top:1px solid rgba(239,231,218,.18)}
+  .cols h2{font-weight:600;font-size:18px;letter-spacing:.3em;text-transform:uppercase;color:var(--rf-glow);margin:0 0 18px}
+  .cols p{font-size:21px;line-height:1.62;margin:0 0 18px}
+  .pull{font-family:var(--rf-font-display);font-style:italic;font-size:31px;line-height:1.35;color:#fff;margin:6px 0 22px;
+        padding-left:24px;border-left:3px solid var(--rf-glow);font-variant-ligatures:no-common-ligatures}
+  .pew{display:inline-block;margin-top:4px;padding:12px 18px;border:1px solid rgba(233,165,75,.4);border-radius:12px;
+       font-weight:600;font-size:19px;color:#fff;background:rgba(22,27,25,.35)}
+
+  .call{margin-top:auto;background:rgba(22,27,25,.5);border:1px solid rgba(233,165,75,.35);border-radius:24px;padding:40px 44px}
+  .call h3{font-family:var(--rf-font-display);font-weight:700;font-size:44px;line-height:1.1;color:#fff;margin:0 0 14px}
+  .call p{font-size:22px;line-height:1.55;margin:0}
+  .call p b{color:#fff}
+  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:26px}
+  .steps div{border-top:2px solid var(--rf-glow);padding-top:14px;font-size:20px;color:#fff;font-weight:500;line-height:1.35}
+  .steps span{display:block;font-family:var(--rf-font-display);font-weight:700;font-size:18px;color:var(--rf-glow);margin-bottom:6px}
+
+  .remember{margin-top:34px}
+  .remember h2{font-weight:600;font-size:18px;letter-spacing:.3em;text-transform:uppercase;color:var(--rf-glow);margin:0 0 16px}
+  .rgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+  .rgrid p{margin:0;font-family:var(--rf-font-display);font-style:italic;font-size:25px;line-height:1.3;color:#fff;font-variant-ligatures:no-common-ligatures}
+  .rgrid small{display:block;margin-top:8px;font-family:var(--rf-font-text);font-style:normal;font-weight:600;font-size:14px;letter-spacing:.22em;text-transform:uppercase;color:var(--rf-smoke)}
+
+  .foot{display:flex;justify-content:space-between;align-items:center;margin-top:36px;padding-top:24px;border-top:1px solid rgba(239,231,218,.18)}
+  .foot span{font-weight:600;font-size:16px;letter-spacing:.24em;text-transform:uppercase;color:var(--rf-smoke)}
+  .foot img{height:38px}
+</style></head>
+<body>
+<div class="page rf-grain">
+  <div class="top">
+    <div class="l"><img src="../logo/rehoflames-mark.svg" alt=""><span class="kick">The Watch Tower</span></div>
+    <span class="tag">An introduction</span>
+  </div>
+
+  <h1>We will arise<br><i>and pray.</i></h1>
+  <p class="lede">The Watch Tower is one aspect of the <b>prayer assignment God gave to Rehoflames and KPGM</b>. As the Lord desires, we will arise and pray.</p>
+
+  <div class="cols">
+    <div>
+      <h2>Why we pray</h2>
+      <p>One of the desires of God is that men always ought to pray. Not because we have nothing better to do, but because the church must not fall into extremes. There is a lot for the church to do practically.</p>
+      <p>The Daniels must arise, and the Josephs in government; in the New Testament, the government must rest on our shoulders. But if the church will beat back the advance of the devil, its institutions and strategy must be built on the solid ground of the Word and prayer.</p>
+    </div>
+    <div>
+      <h2>Why we pray so much</h2>
+      <p>Gross darkness has covered the people. If a greater light is to emerge, we must engage Him who has been made unto us Wisdom.</p>
+      <p class="pull">“The darkness of this world cannot be overtaken outside the Wisdom that surpasses the ages: the Wisdom of God.”</p>
+      <p>That Wisdom is engaged and downloaded in the place of prayer.</p>
+      <span class="pew">The prayer for the Pew is demonstrated in the marketplace.</span>
+    </div>
+  </div>
+
+  <div class="call">
+    <h3>Watcher, return to your post.</h3>
+    <p>If the Lord has called you as a watcher, <b>now is the time</b> to return to your place of assignment.</p>
+    <div class="steps">
+      <div><span>01</span>Select an hour of prayer</div>
+      <div><span>02</span>Commit it to God for this year</div>
+      <div><span>03</span>Stay faithful. Let God be your accountability partner</div>
+    </div>
+  </div>
+
+  <div class="remember">
+    <h2>Remember</h2>
+    <div class="rgrid">
+      <p>Men ought always to pray.<small>Luke 18:1</small></p>
+      <p>Pray without ceasing.<small>1 Thessalonians 5:17</small></p>
+      <p>The fire on the altar must never go out.<small>Leviticus 6:13</small></p>
+    </div>
+  </div>
+
+  <div class="foot">
+    <span>Burning for Him alone</span>
+    <img src="../logo/rehoflames-wordmark-parchment.svg" alt="Rehoflames">
+  </div>
+</div>
+</body></html>
