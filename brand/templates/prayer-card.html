@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<!-- Rehoflames daily Prayer Tower card (one per watch).
+     Sizes: 1080 x 1350 (feed) by default; ?format=story for 1080 x 1920 (TikTok / Reels / WhatsApp status).
+
+     Fill in by editing DATA below, or override with URL parameters:
+       ?watch=1&time=12:00 AM&date=Saturday, 2 January 2027&title=Call to Prayer
+        &verse=...&ref=Hebrews 4:16 (KJV)&p1=...&p2=...&p3=...   (up to p5)
+     Wrap words in *stars* to make them bold.
+     Render: node brand/tools/render.js "brand/templates/prayer-card.html?..." out.png 1080 1350 -->
+<html><head><meta charset="utf-8"><title>Rehoflames prayer card</title>
+<link rel="stylesheet" href="../tokens/rehoflames.css">
+<style>
+  html,body{margin:0}
+  .card{width:1080px;height:1350px;box-sizing:border-box;padding:76px 88px 70px;background:var(--rf-altar);
+        color:#DCD3C4;font-family:var(--rf-font-text);position:relative;overflow:hidden;display:flex;flex-direction:column}
+  .card > *{position:relative;z-index:2}
+  .story{height:1920px;padding:220px 120px 420px 88px}
+
+  .top{display:flex;align-items:center;justify-content:space-between;gap:20px}
+  .top .l{display:flex;align-items:center;gap:16px}
+  .top img{height:54px}
+  .kick{font-weight:600;font-size:18px;letter-spacing:.32em;text-transform:uppercase;color:var(--rf-glow)}
+  .watch{display:flex;align-items:center;gap:12px;padding:10px 20px;border:1px solid rgba(233,165,75,.5);border-radius:999px;
+         font-weight:600;font-size:19px;color:#fff;background:rgba(22,27,25,.4);white-space:nowrap}
+  .watch i{width:10px;height:10px;border-radius:50%;background:var(--rf-glow);box-shadow:0 0 12px var(--rf-glow)}
+
+  .date{margin-top:46px;font-weight:600;font-size:18px;letter-spacing:.22em;text-transform:uppercase;color:var(--rf-smoke)}
+  h1{font-family:var(--rf-font-display);font-weight:700;font-size:96px;line-height:1;color:#fff;margin:14px 0 0;letter-spacing:-.015em}
+
+  .scripture{margin-top:auto;padding:30px 34px;border-left:4px solid var(--rf-ember);background:rgba(22,27,25,.32);border-radius:0 18px 18px 0}
+  .verse{font-family:var(--rf-font-display);font-size:39px;line-height:1.45;color:#EFE7DA;margin:0;font-variant-ligatures:no-common-ligatures}
+  .verse b{color:var(--rf-glow);font-weight:700}
+  .ref{display:block;margin-top:16px;font-weight:600;font-size:17px;letter-spacing:.26em;text-transform:uppercase;color:var(--rf-glow)}
+
+  .prayers{margin-top:auto}
+  .prayers h2{margin:0 0 8px;font-weight:600;font-size:18px;letter-spacing:.32em;text-transform:uppercase;color:var(--rf-glow)}
+  .prayers ol{list-style:none;margin:0;padding:0}
+  .prayers li{display:grid;grid-template-columns:64px 1fr;align-items:baseline;padding:22px 0;border-bottom:1px solid rgba(239,231,218,.16)}
+  .prayers li:last-child{border-bottom:0}
+  .prayers .n{font-family:var(--rf-font-display);font-weight:700;font-size:40px;line-height:1;color:var(--rf-glow)}
+  .prayers p{margin:0;font-size:30px;line-height:1.42;color:#fff;font-weight:500}
+  .prayers p b{color:var(--rf-glow)}
+
+  .dense .prayers p{font-size:25px!important}
+  .dense .verse{font-size:32px!important}
+  .foot{display:flex;justify-content:space-between;align-items:center;margin-top:34px;padding-top:22px;border-top:1px solid rgba(239,231,218,.18)}
+  .foot span{font-weight:600;font-size:15px;letter-spacing:.22em;text-transform:uppercase;color:var(--rf-smoke)}
+  .foot img{height:34px}
+  .story h1{font-size:100px}
+  .story .verse{font-size:41px}
+  .story .prayers p{font-size:33px}
+  .story .prayers li{padding:28px 0}
+</style></head>
+<body>
+<div class="card rf-grain" id="card">
+  <div class="top">
+    <div class="l"><img src="../logo/rehoflames-mark.svg" alt=""><span class="kick">Prayer Tower</span></div>
+    <div class="watch"><i></i><span id="watch"></span></div>
+  </div>
+
+  <div class="date" id="date"></div>
+  <h1 id="title"></h1>
+
+  <div class="scripture">
+    <p class="verse" id="verse"></p>
+    <span class="ref" id="ref"></span>
+  </div>
+
+  <div class="prayers">
+    <h2>Let us pray</h2>
+    <ol id="list"></ol>
+  </div>
+
+  <div class="foot">
+    <span>30 minutes · Nigeria time (WAT)</span>
+    <img src="../logo/rehoflames-wordmark-parchment.svg" alt="Rehoflames">
+  </div>
+</div>
+<script>
+const DATA = {
+  watch: '1', time: '12:00 AM',
+  date: 'Saturday, 2 January 2027',
+  title: 'Call to Prayer',
+  verse: 'Let us therefore *come boldly* unto the throne of grace, that we may obtain *mercy*, and find *grace* to help in time of need.',
+  ref: 'Hebrews 4:16 (KJV)',
+  prayers: [
+    'With Christ being my righteousness, I am bold to come into the presence of God.',
+    'This year, my prayers and I receive mercy.',
+    'Grace abounds this year for me, the Church, the Called and the people of God.'
+  ]
+};
+(function () {
+  const q = new URLSearchParams(location.search), card = document.getElementById('card');
+  if (q.get('format') === 'story') card.classList.add('story');
+  const get = k => (q.get(k) ?? DATA[k] ?? '').trim();
+  const esc = s => s.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const bold = s => esc(s).replace(/\*([^*]+)\*/g, '<b>$1</b>');
+  document.getElementById('watch').textContent = `Watch ${get('watch')} · ${get('time')}`;
+  document.getElementById('date').textContent = get('date');
+  document.getElementById('title').textContent = get('title');
+  document.getElementById('verse').innerHTML = '“' + bold(get('verse')) + '”';
+  document.getElementById('ref').textContent = get('ref');
+  const fromUrl = [1, 2, 3, 4, 5].map(i => q.get('p' + i)).filter(Boolean);
+  const prayers = fromUrl.length ? fromUrl : DATA.prayers;
+  document.getElementById('list').innerHTML = prayers.map((p, i) =>
+    `<li><span class="n">${i + 1}</span><p>${bold(p)}</p></li>`).join('');
+  // Shrink text a little when there are many or long prayer points.
+  const len = prayers.join('').length + get('verse').length;
+  if (len > 520 || prayers.length > 4) card.classList.add('dense');
+})();
+</script>
+</body></html>
