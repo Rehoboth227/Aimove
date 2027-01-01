@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<!-- Rehoflames weekly devotional post.
+     Two sizes from one file:
+       Feed (Instagram / Facebook), 1080 x 1350:  weekly-devotional.html
+       Story / Reel / TikTok,       1080 x 1920:  weekly-devotional.html?format=story
+
+     Fill it in by editing the DEFAULTS below, or with URL parameters:
+       ?week=12&date=23 March 2027&title=The mind of Christ
+        &verse=Let this mind be in you...&ref=Philippians 2:5 (KJV)
+        &point=Your main point or summary...
+     Anything left empty shows as a dashed placeholder box.
+
+     Render:
+       node brand/tools/render.js "brand/templates/weekly-devotional.html?..." feed.png 1080 1350
+       node brand/tools/render.js "brand/templates/weekly-devotional.html?format=story&..." story.png 1080 1920
+-->
+<html><head><meta charset="utf-8"><title>Rehoflames weekly devotional</title>
+<link rel="stylesheet" href="../tokens/rehoflames.css">
+<style>
+  html,body{margin:0}
+  .post{width:1080px;height:1350px;box-sizing:border-box;padding:80px 88px 76px;background:var(--rf-altar);
+        color:#DCD3C4;font-family:var(--rf-font-text);position:relative;overflow:hidden;display:flex;flex-direction:column}
+  .post > *{position:relative;z-index:2}
+  /* Story: keep content out of the TikTok / Reels UI (top ~220px, bottom ~420px, right ~140px) */
+  .story{height:1920px;padding:230px 150px 430px 88px}
+
+  .top{display:flex;align-items:center;justify-content:space-between}
+  .top .l{display:flex;align-items:center;gap:18px}
+  .top img{height:56px}
+  .kick{font-weight:600;font-size:19px;letter-spacing:.32em;text-transform:uppercase;color:var(--rf-glow)}
+  .wk{font-weight:600;font-size:17px;letter-spacing:.2em;text-transform:uppercase;color:var(--rf-smoke);text-align:right;line-height:1.5}
+  .wk span{display:inline-block}
+  .wk .ph{margin:9px 0}
+  .story .top{flex-direction:column;align-items:flex-start;gap:18px}
+  .story .wk{text-align:left}
+
+  .title{font-family:var(--rf-font-display);font-weight:700;font-size:60px;line-height:1.08;color:#fff;margin:54px 0 0;letter-spacing:-.01em}
+
+  .scripture{margin:auto 0;padding:40px 0}
+  .qm{font-family:var(--rf-font-display);font-weight:700;font-size:150px;line-height:.6;color:var(--rf-ember);height:64px;display:block}
+  .verse{font-family:var(--rf-font-display);font-weight:400;line-height:1.36;color:#fff;margin:0;font-variant-ligatures:no-common-ligatures}
+  .ref{display:inline-block;margin-top:32px;font-weight:600;font-size:21px;letter-spacing:.24em;text-transform:uppercase;color:var(--rf-glow)}
+
+  .point{background:rgba(22,27,25,.5);border:1px solid rgba(233,165,75,.34);border-radius:22px;padding:30px 34px}
+  .point h2{margin:0 0 12px;font-weight:600;font-size:17px;letter-spacing:.3em;text-transform:uppercase;color:var(--rf-glow)}
+  .point p{margin:6px 0 0;font-size:27px;line-height:1.5;color:#EFE7DA}
+
+  .foot{display:flex;justify-content:space-between;align-items:center;margin-top:40px}
+  .foot img{height:34px}
+  .foot span{font-weight:600;font-size:16px;letter-spacing:.22em;text-transform:uppercase;color:var(--rf-smoke)}
+
+  /* Placeholder state: shows where each piece goes */
+  .ph{outline:2px dashed rgba(233,165,75,.55);outline-offset:6px;border-radius:6px;color:rgba(239,231,218,.55)!important;font-style:italic}
+  .ref.ph,.wk .ph{font-style:normal}
+</style></head>
+<body>
+<div class="post rf-grain" id="post">
+  <div class="top">
+    <div class="l"><img src="../logo/rehoflames-mark.svg" alt=""><span class="kick">Weekly Devotional</span></div>
+    <div class="wk"><span data-f="week"></span><br><span data-f="date"></span></div>
+  </div>
+
+  <h1 class="title" data-f="title"></h1>
+
+  <div class="scripture">
+    <span class="qm" aria-hidden="true">“</span>
+    <p class="verse" data-f="verse"></p>
+    <span class="ref" data-f="ref"></span>
+  </div>
+
+  <div class="point">
+    <h2>The main point</h2>
+    <p data-f="point"></p>
+  </div>
+
+  <div class="foot">
+    <span>@rehoflames</span>
+    <img src="../logo/rehoflames-wordmark-parchment.svg" alt="Rehoflames">
+  </div>
+</div>
+<script>
+// Edit these for the week, or pass them as URL parameters. Leave empty to show a placeholder.
+const DEFAULTS = { week: '', date: '', title: '', verse: '', ref: '', point: '' };
+const PLACEHOLDERS = {
+  week: 'Week 00', date: 'Date',
+  title: 'Title of this week’s devotional',
+  verse: 'Bible text goes here. Paste the verse or passage for the week, one to four lines reads best.',
+  ref: 'Book 0:0 (Version)',
+  point: 'Summary or main point goes here: the one truth to carry through the week, in two or three sentences.'
+};
+(function () {
+  const q = new URLSearchParams(location.search);
+  if (q.get('format') === 'story') document.getElementById('post').classList.add('story');
+  document.querySelectorAll('[data-f]').forEach(el => {
+    const k = el.dataset.f;
+    let v = (q.get(k) ?? DEFAULTS[k] ?? '').trim();
+    if (k === 'week' && /^\d+$/.test(v)) v = 'Week ' + v;
+    el.textContent = v || PLACEHOLDERS[k];
+    el.classList.toggle('ph', !v);
+  });
+  // Size the verse to its length so short and long passages both fit.
+  const verse = document.querySelector('.verse'), n = verse.textContent.length;
+  const story = document.getElementById('post').classList.contains('story');
+  const size = n < 70 ? 62 : n < 130 ? 52 : n < 220 ? 44 : n < 340 ? 37 : 31;
+  verse.style.fontSize = (story ? Math.round(size * 1.05) : size) + 'px';
+})();
+</script>
+</body></html>
