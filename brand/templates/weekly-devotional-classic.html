@@ -5,6 +5,7 @@
      Sizes:  ?format=square (1080 x 1080, default)  ?format=feed (1080 x 1350)  ?format=story (1080 x 1920, TikTok/Reels)
      Fill:   ?verse=Let this mind be in you...&ref=Philippians 2:5&point=...&week=1
              Wrap key words in *stars* to make them bold (verse and point): Once it was the *Blessing* I wanted
+     Order:  add &order=words to put the devotion words above and the scripture below.
      Anything left empty shows as a dashed placeholder.
 -->
 <html><head><meta charset="utf-8"><title>Rehoflames weekly devotional (classic)</title>
@@ -32,6 +33,14 @@
   .point b{color:#fff;font-weight:600}
 
   .sig{height:40px;margin-top:40px}
+
+  /* order=words: devotion words on top (the main text), scripture underneath */
+  .words-first .point{order:0;text-wrap:balance;font-family:var(--rf-font-display);color:#EFE7DA;line-height:1.45;max-width:860px}
+  .words-first .point b{font-weight:700;color:var(--rf-glow);white-space:nowrap}
+  .words-first .rule{order:1}
+  .words-first .verse{order:2;text-wrap:balance;font-style:italic;color:#DCD3C4;max-width:800px;font-variant-ligatures:no-common-ligatures}
+  .words-first .verse b{font-style:italic;color:#fff}
+  .words-first .ref{order:3;margin-top:20px}
 
   .ph{outline:2px dashed rgba(233,165,75,.55);outline-offset:8px;border-radius:6px;color:rgba(239,231,218,.55)!important;font-style:italic}
   .ref.ph,.wk.ph{font-style:normal}
@@ -70,6 +79,17 @@ const PLACEHOLDERS = {
     if (k === 'verse') el.innerHTML = '“' + bold(text) + '”'; else if (k === 'point') el.innerHTML = bold(text); else el.textContent = text;
     el.classList.toggle('ph', !v);
   });
+  if (q.get('order') === 'words') {
+    post.classList.add('words-first');
+    const f = post.classList.contains('story') ? 'story' : post.classList.contains('feed') ? 'feed' : 'square';
+    const pl = document.querySelector('.point').textContent.length;
+    const P = { square: pl > 240 ? 30 : 36, feed: pl > 240 ? 35 : 42, story: pl > 240 ? 40 : 46 }[f];
+    const V = { square: 23, feed: 26, story: 30 }[f];
+    document.querySelector('.point').style.fontSize = P + 'px';
+    document.querySelector('.verse').style.fontSize = V + 'px';
+    if (f === 'square') document.querySelector('.mark').style.height = '110px';
+    return;
+  }
   // Size the verse to its length.
   const verse = document.querySelector('.verse'), n = verse.textContent.length;
   const base = n < 80 ? 52 : n < 150 ? 44 : n < 240 ? 38 : n < 360 ? 33 : 28;
