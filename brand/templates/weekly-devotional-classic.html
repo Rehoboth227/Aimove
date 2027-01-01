@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<!-- Rehoflames weekly devotional, classic style (matches the original Instagram quote post):
+     centred flame, centred verse with bold key words, Rehoflames name in ember.
+
+     Sizes:  ?format=square (1080 x 1080, default)  ?format=feed (1080 x 1350)  ?format=story (1080 x 1920, TikTok/Reels)
+     Fill:   ?verse=Let this mind be in you...&ref=Philippians 2:5&point=...&week=1
+             Wrap key words in *stars* to make them bold: Once it was the *Blessing* I wanted
+     Anything left empty shows as a dashed placeholder.
+-->
+<html><head><meta charset="utf-8"><title>Rehoflames weekly devotional (classic)</title>
+<link rel="stylesheet" href="../tokens/rehoflames.css">
+<style>
+  html,body{margin:0}
+  .post{width:1080px;height:1080px;box-sizing:border-box;padding:110px 120px 84px;background:var(--rf-altar);
+        color:#E7E2D9;font-family:var(--rf-font-text);position:relative;overflow:hidden;
+        display:flex;flex-direction:column;align-items:center;text-align:center}
+  .post > *{position:relative;z-index:2}
+  .feed{height:1350px;padding-top:150px;padding-bottom:100px}
+  .story{height:1920px;padding:260px 140px 440px}
+
+  .wk{font-weight:600;font-size:17px;letter-spacing:.3em;text-transform:uppercase;color:rgba(239,231,218,.6);margin-bottom:34px}
+  .mark{height:190px}
+  .feed .mark{height:220px}
+  .story .mark{height:240px}
+
+  .body{margin:auto 0;display:flex;flex-direction:column;align-items:center;width:100%}
+  .verse{font-family:var(--rf-font-display);font-weight:400;line-height:1.42;color:#E7E2D9;margin:0;max-width:840px}
+  .verse b{font-weight:700;color:#fff}
+  .ref{margin-top:30px;font-weight:600;font-size:20px;letter-spacing:.3em;text-transform:uppercase;color:var(--rf-glow)}
+  .rule{width:64px;height:2px;background:var(--rf-ember);margin:38px 0 30px;border:0}
+  .point{font-size:25px;line-height:1.55;color:#DCD3C4;margin:0;max-width:780px}
+
+  .sig{height:40px;margin-top:40px}
+
+  .ph{outline:2px dashed rgba(233,165,75,.55);outline-offset:8px;border-radius:6px;color:rgba(239,231,218,.55)!important;font-style:italic}
+  .ref.ph,.wk.ph{font-style:normal}
+</style></head>
+<body>
+<div class="post rf-grain" id="post">
+  <div class="wk" data-f="week"></div>
+  <img class="mark" src="../logo/rehoflames-mark.svg" alt="">
+  <div class="body">
+    <p class="verse" data-f="verse"></p>
+    <div class="ref" data-f="ref"></div>
+    <hr class="rule">
+    <p class="point" data-f="point"></p>
+  </div>
+  <img class="sig" src="../logo/rehoflames-wordmark.svg" alt="Rehoflames">
+</div>
+<script>
+// Edit these for the week, or pass them as URL parameters. Leave empty to show a placeholder.
+const DEFAULTS = { week: '', verse: '', ref: '', point: '' };
+const PLACEHOLDERS = {
+  week: 'Week 00',
+  verse: 'Bible text goes here, with the *key words* in bold.',
+  ref: 'Book 0:0',
+  point: 'Summary or main point goes here: one or two sentences to carry through the week.'
+};
+(function () {
+  const q = new URLSearchParams(location.search), post = document.getElementById('post');
+  const fmt = q.get('format'); if (fmt === 'feed' || fmt === 'story') post.classList.add(fmt);
+  const esc = s => s.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const bold = s => esc(s).replace(/\*\*?([^*]+?)\*\*?/g, '<b>$1</b>');
+  document.querySelectorAll('[data-f]').forEach(el => {
+    const k = el.dataset.f;
+    let v = (q.get(k) ?? DEFAULTS[k] ?? '').trim();
+    if (k === 'week' && /^\d+$/.test(v)) v = 'Week ' + v;
+    const text = v || PLACEHOLDERS[k];
+    if (k === 'verse') el.innerHTML = '“' + bold(text) + '”'; else el.textContent = text;
+    el.classList.toggle('ph', !v);
+  });
+  // Size the verse to its length.
+  const verse = document.querySelector('.verse'), n = verse.textContent.length;
+  const base = n < 80 ? 52 : n < 150 ? 44 : n < 240 ? 38 : n < 360 ? 33 : 28;
+  verse.style.fontSize = (post.classList.contains('story') ? base + 4 : base) + 'px';
+})();
+</script>
+</body></html>
