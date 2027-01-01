@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<!-- Rehoflames Happy New Year card. 1080 x 1350 (feed); add ?format=story for 1080 x 1920 (TikTok / Reels / Status).
+     Scripture: John 6:6 (KJV), with "he himself knew what he would do" emphasised.
+     Change the year in the .year element for later years. -->
+<html><head><meta charset="utf-8"><title>Rehoflames Happy New Year</title>
+<link rel="stylesheet" href="../tokens/rehoflames.css">
+<style>
+  html,body{margin:0}
+  .card{width:1080px;height:1350px;box-sizing:border-box;padding:92px 96px 80px;background:var(--rf-altar);
+        color:#E7E2D9;font-family:var(--rf-font-text);position:relative;overflow:hidden;
+        display:flex;flex-direction:column;align-items:center;text-align:center}
+  .card > *{position:relative;z-index:2}
+  .story{height:1920px;padding:250px 110px 420px}
+  /* soft glow behind the year */
+  .card::before{content:"";position:absolute;left:50%;top:330px;width:900px;height:620px;transform:translateX(-50%);z-index:1;
+        background:radial-gradient(closest-side,rgba(233,165,75,.28),rgba(233,165,75,0));pointer-events:none}
+  .story::before{top:470px}
+
+  .mark{height:120px}
+  .hny{margin-top:34px;font-weight:600;font-size:24px;letter-spacing:.42em;text-transform:uppercase;color:var(--rf-glow)}
+  .year{font-family:var(--rf-font-display);font-weight:700;font-size:250px;line-height:.9;color:#fff;margin:14px 0 0;letter-spacing:-.02em}
+
+  .scripture{margin:auto 0;max-width:860px}
+  .lead{font-family:var(--rf-font-display);font-style:italic;font-size:30px;color:#CFC5B5;margin:0 0 18px;font-variant-ligatures:no-common-ligatures}
+  .key{font-family:var(--rf-font-display);font-weight:400;font-size:58px;line-height:1.2;color:#fff;margin:0}
+  .key em{display:block;font-style:normal;font-weight:700;font-size:82px;line-height:1.05;color:var(--rf-glow);margin-top:10px;
+          text-shadow:0 0 40px rgba(233,165,75,.35)}
+  .ref{display:inline-block;margin-top:30px;font-weight:600;font-size:20px;letter-spacing:.3em;text-transform:uppercase;color:#CFC5B5}
+
+  .msg{font-size:26px;line-height:1.5;color:#EFE7DA;max-width:780px;margin:0}
+  .msg b{color:#fff;font-weight:600}
+  .sig{display:flex;flex-direction:column;align-items:center;gap:14px;margin-top:44px}
+  .sig span{font-weight:600;font-size:16px;letter-spacing:.26em;text-transform:uppercase;color:rgba(239,231,218,.6)}
+  .sig img{height:40px}
+  .story .msg{margin-top:20px}
+</style></head>
+<body>
+<div class="card rf-grain" id="card">
+  <img class="mark" src="../logo/rehoflames-mark.svg" alt="">
+  <div class="hny">Happy New Year</div>
+  <div class="year">2027</div>
+
+  <div class="scripture">
+    <p class="lead">“And this he said to prove him:</p>
+    <p class="key">for he himself
+      <em>knew what he would do.”</em></p>
+    <span class="ref">John 6 : 6</span>
+  </div>
+
+  <p class="msg">Whatever this year asks of you, <b>He already knows what He will do.</b> Trust Him, and walk with Him into every day of it.</p>
+
+  <div class="sig">
+    <span>With love from all of us at</span>
+    <img src="../logo/rehoflames-wordmark.svg" alt="Rehoflames">
+  </div>
+</div>
+<script>if (new URLSearchParams(location.search).get('format') === 'story') document.getElementById('card').classList.add('story');</script>
+</body></html>
