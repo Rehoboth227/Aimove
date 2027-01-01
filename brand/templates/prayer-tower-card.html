@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <!-- Rehoflames Prayer Tower card, 1080 x 1350 (portrait post; prints well at 4 x 5 in).
-     Six 4-hour watches, 30 minutes of prayer in each. Edit the focus list below.
+     Eight watches, every 3 hours from 12 AM, with 30 minutes of prayer at the start of each. Edit the focus list below.
      Render: node brand/tools/render.js brand/templates/prayer-tower-card.html out.png 1080 1350 -->
 <html><head><meta charset="utf-8"><title>Rehoflames Prayer Tower card</title>
 <link rel="stylesheet" href="../tokens/rehoflames.css">
@@ -21,7 +21,7 @@
   .dial{flex:0 0 360px;height:360px}
   .dial text{font-family:var(--rf-font-text)}
   .watches{flex:1;list-style:none;margin:0;padding:0;border-top:1px solid rgba(239,231,218,.18)}
-  .watches li{display:grid;grid-template-columns:54px 1fr auto;align-items:baseline;padding:15px 0;
+  .watches li{display:grid;grid-template-columns:54px 1fr auto;align-items:baseline;padding:10px 0;
               border-bottom:1px solid rgba(239,231,218,.18)}
   .watches .n{font-family:var(--rf-font-display);font-weight:700;font-size:30px;color:var(--rf-glow)}
   .watches .t{font-size:27px;font-weight:500;color:#fff;font-variant-numeric:tabular-nums}
@@ -50,17 +50,19 @@
   </div>
 
   <h1>Prayer Tower</h1>
-  <p class="lede">Six watches keep the altar burning day and night. <b>Thirty minutes of prayer in every watch</b>: three hours a day, never broken.</p>
+  <p class="lede">Eight watches keep the altar burning day and night. <b>Every three hours, thirty minutes of prayer</b>: four hours a day, never broken.</p>
 
   <div class="mid">
     <svg class="dial" id="dial" viewBox="-180 -180 360 360" aria-hidden="true"></svg>
     <ol class="watches">
-      <li><span class="n">1</span><span class="t">00:00 – 04:00</span><span class="m">30 min</span></li>
-      <li><span class="n">2</span><span class="t">04:00 – 08:00</span><span class="m">30 min</span></li>
-      <li><span class="n">3</span><span class="t">08:00 – 12:00</span><span class="m">30 min</span></li>
-      <li><span class="n">4</span><span class="t">12:00 – 16:00</span><span class="m">30 min</span></li>
-      <li><span class="n">5</span><span class="t">16:00 – 20:00</span><span class="m">30 min</span></li>
-      <li><span class="n">6</span><span class="t">20:00 – 24:00</span><span class="m">30 min</span></li>
+      <li><span class="n">1</span><span class="t">12:00 AM – 12:30 AM</span><span class="m">30 min</span></li>
+      <li><span class="n">2</span><span class="t">3:00 AM – 3:30 AM</span><span class="m">30 min</span></li>
+      <li><span class="n">3</span><span class="t">6:00 AM – 6:30 AM</span><span class="m">30 min</span></li>
+      <li><span class="n">4</span><span class="t">9:00 AM – 9:30 AM</span><span class="m">30 min</span></li>
+      <li><span class="n">5</span><span class="t">12:00 PM – 12:30 PM</span><span class="m">30 min</span></li>
+      <li><span class="n">6</span><span class="t">3:00 PM – 3:30 PM</span><span class="m">30 min</span></li>
+      <li><span class="n">7</span><span class="t">6:00 PM – 6:30 PM</span><span class="m">30 min</span></li>
+      <li><span class="n">8</span><span class="t">9:00 PM – 9:30 PM</span><span class="m">30 min</span></li>
     </ol>
   </div>
   <p class="tz" style="text-align:right">All times Nigeria time (WAT)</p>
@@ -79,22 +81,22 @@
   </div>
 </div>
 <script>
-// 24-hour dial: six 4-hour watches, each with its 30-minute prayer slot lit in ember.
+// 24-hour dial: eight 3-hour watches, each with its 30-minute prayer slot lit in ember.
 (function () {
   const s = document.getElementById('dial'), NS = 'http://www.w3.org/2000/svg';
   const R = 150, pt = (deg, r) => { const a = (deg - 90) * Math.PI / 180; return [r * Math.cos(a), r * Math.sin(a)]; };
   const arc = (a0, a1, r) => { const [x0, y0] = pt(a0, r), [x1, y1] = pt(a1, r);
     return `M${x0} ${y0} A${r} ${r} 0 ${a1 - a0 > 180 ? 1 : 0} 1 ${x1} ${y1}`; };
   const el = (n, at) => { const e = document.createElementNS(NS, n); for (const k in at) e.setAttribute(k, at[k]); s.appendChild(e); return e; };
-  for (let w = 0; w < 6; w++) {
-    const a0 = w * 60;
-    el('path', { d: arc(a0 + 1.5, a0 + 58.5, R), fill: 'none', stroke: 'rgba(239,231,218,.22)', 'stroke-width': 14, 'stroke-linecap': 'round' });
+  for (let w = 0; w < 8; w++) {
+    const a0 = w * 45;
+    el('path', { d: arc(a0 + 1.5, a0 + 43.5, R), fill: 'none', stroke: 'rgba(239,231,218,.22)', 'stroke-width': 14, 'stroke-linecap': 'round' });
     el('path', { d: arc(a0 + 1.5, a0 + 9, R), fill: 'none', stroke: '#E9A54B', 'stroke-width': 22, 'stroke-linecap': 'round' });
-    const [tx, ty] = pt(a0 + 30, R - 44);
+    const [tx, ty] = pt(a0 + 22.5, R - 44);
     el('text', { x: tx, y: ty + 9, 'text-anchor': 'middle', 'font-size': 26, 'font-weight': 600, fill: '#EFE7DA' }).textContent = w + 1;
   }
   el('text', { x: 0, y: -6, 'text-anchor': 'middle', 'font-size': 58, 'font-weight': 700, fill: '#fff',
-               style: 'font-family:var(--rf-font-display)' }).textContent = '3 hrs';
+               style: 'font-family:var(--rf-font-display)' }).textContent = '4 hrs';
   el('text', { x: 0, y: 30, 'text-anchor': 'middle', 'font-size': 16, 'font-weight': 600, fill: '#A9AAA4',
                'letter-spacing': '4' }).textContent = 'EVERY DAY';
 })();

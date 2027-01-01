@@ -21,7 +21,7 @@ data/                 where submissions are saved (blocked from the web)
 | Liquid distortion | The Call | The river from the 2015 vision ripples as you move across it |
 | Exploded view | How the work is built | Scrolling takes the flame apart into the four mandates |
 | Image accordion | The four mandates | Panels open to show each mandate's plan |
-| Dither explosion | House of Prayer | A dithered ring bursts out around a live Nigeria-time clock showing which 4-hour watch is praying |
+| Dither explosion | House of Prayer | A dithered ring bursts out around a live Nigeria-time clock showing the current 3-hour watch (30 minutes of prayer opens each one) |
 | Spiral gallery | Teaching | The 15 foundations turn on a 3D helix as you scroll |
 | 3D parallax | Actionable Love | A layered village scene tilts with the mouse and the scroll |
 | Particle portrait | For Ministers | A figure made of embers scatters when touched and gathers again |

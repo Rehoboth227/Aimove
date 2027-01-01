@@ -98,10 +98,11 @@
   };
   const tickClock = () => {
     if (!timeEl) return;
-    const { h, m } = lagos(), w = Math.floor(h / 4);
+    const { h, m } = lagos(), w = Math.floor(h / 3), live = h % 3 === 0 && m < 30;
+    const nx = (w + 1) % 8, nh = nx * 3, lbl = `${nh % 12 || 12} ${nh < 12 ? 'AM' : 'PM'}`;
     timeEl.textContent = String(h).padStart(2, '0') + ':' + String(m).padStart(2, '0');
-    watchEl.textContent = `Watch ${w + 1} of 6 is praying`;
-    bars.forEach((b, i) => b.classList.toggle('on', i === w));
+    watchEl.textContent = live ? `Watch ${w + 1} of 8 is praying now` : `Next watch: ${lbl}`;
+    bars.forEach((b, i) => b.classList.toggle('on', i === w));  // the current 3-hour watch
   };
   tickClock(); setInterval(tickClock, 15000);
 
