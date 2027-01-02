@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<!-- Rehoflames devotional carousel (Instagram / Facebook / TikTok photo mode), 1080 x 1350 per slide.
+     One file holds the whole devotion; ?slide=1 ... ?slide=N shows each slide.
+     Edit SLIDES below. Slide kinds: cover, text, close.
+       lead  : small italic line above the main text
+       body  : main text (wrap words in *stars* for gold emphasis)
+       pull  : a short line set large at the bottom of the slide
+       ref   : scripture reference for the slide (optional)
+     Render every slide: see brand/tools/render.js, or loop ?slide=1..N -->
+<html><head><meta charset="utf-8"><title>Rehoflames devotional carousel</title>
+<link rel="stylesheet" href="../tokens/rehoflames.css">
+<style>
+  html,body{margin:0}
+  .s{width:1080px;height:1350px;box-sizing:border-box;padding:84px 96px 76px;background:var(--rf-altar);
+     color:#DCD3C4;font-family:var(--rf-font-text);position:relative;overflow:hidden;display:flex;flex-direction:column}
+  .s > *{position:relative;z-index:2}
+  .top{display:flex;align-items:center;justify-content:space-between}
+  .top .l{display:flex;align-items:center;gap:16px}
+  .top img{height:50px}
+  .kick{font-weight:600;font-size:17px;letter-spacing:.32em;text-transform:uppercase;color:var(--rf-glow)}
+  .count{font-weight:600;font-size:17px;letter-spacing:.2em;color:var(--rf-smoke);font-variant-numeric:tabular-nums}
+
+  .main{margin:auto 0;padding:30px 0}
+  .lead{font-family:var(--rf-font-display);font-style:italic;font-size:30px;line-height:1.4;color:#CFC5B5;margin:0 0 26px;
+        font-variant-ligatures:no-common-ligatures;text-wrap:pretty}
+  .body{font-family:var(--rf-font-display);font-size:40px;line-height:1.45;color:#EFE7DA;margin:0;text-wrap:pretty}
+  .body b{color:var(--rf-glow);font-weight:700}
+  .body + .body{margin-top:26px}
+  .pull{margin-top:44px;padding-top:34px;border-top:2px solid rgba(233,165,75,.5);font-family:var(--rf-font-display);font-weight:700;
+        font-size:54px;line-height:1.15;color:#fff;text-wrap:balance}
+  .pull b{color:var(--rf-glow)}
+  .qn{font-family:var(--rf-font-display);font-weight:700;font-size:62px;line-height:1.12;color:#fff;margin:0 0 40px;text-wrap:balance}
+  .qn span{display:block;font-family:var(--rf-font-text);font-weight:600;font-size:17px;letter-spacing:.3em;text-transform:uppercase;color:var(--rf-glow);margin-bottom:20px}
+  .roomy .body{font-size:48px}
+  .roomy .lead{font-size:34px}
+  .ref{display:inline-block;margin-top:22px;font-weight:600;font-size:17px;letter-spacing:.26em;text-transform:uppercase;color:var(--rf-glow)}
+
+  .foot{display:flex;justify-content:space-between;align-items:center;padding-top:22px;border-top:1px solid rgba(239,231,218,.18)}
+  .foot img{height:32px}
+  .swipe{font-weight:600;font-size:17px;letter-spacing:.22em;text-transform:uppercase;color:var(--rf-smoke)}
+  .swipe b{color:var(--rf-glow);font-weight:600}
+
+  /* cover */
+  .cover{text-align:center;align-items:center}
+  .cover .top{width:100%}
+  .cover .mark{height:170px;margin-bottom:56px}
+  .cover h1{font-family:var(--rf-font-display);font-weight:700;font-size:92px;line-height:1.04;color:#fff;margin:0;letter-spacing:-.015em;text-wrap:balance}
+  .cover h1 i{font-style:italic;font-weight:400;color:var(--rf-glow);font-variant-ligatures:no-common-ligatures}
+  .cover .sub{font-family:var(--rf-font-display);font-style:italic;font-size:40px;color:#EFE7DA;margin:34px 0 0;font-variant-ligatures:no-common-ligatures}
+  .cover .foot{width:100%}
+
+  /* close */
+  .close{text-align:center;align-items:center}
+  .close .top,.close .foot{width:100%}
+  .close .mark{height:130px;margin-bottom:50px}
+  .close .line{font-family:var(--rf-font-display);font-size:52px;line-height:1.25;color:#EFE7DA;margin:0}
+  .close .line + .line{margin-top:10px}
+  .close .final{margin-top:46px;font-family:var(--rf-font-display);font-weight:700;font-size:96px;line-height:1.05;text-wrap:balance;color:var(--rf-glow);
+                text-shadow:0 0 50px rgba(233,165,75,.35)}
+  .close .foot{justify-content:center}
+  .close .foot img{height:40px}
+</style></head>
+<body>
+<div id="root"></div>
+<script>
+const SERIES = 'Devotional';
+const SLIDES = [
+  { kind: 'cover', title: 'How simple and how <i>profound</i> our God is.', sub: 'How loving, and how caring He is.' },
+  { kind: 'text',
+    body: ['From the point of the fall of man, God could have chosen to restart mankind, especially seeing that they will not take responsibility.'],
+    pull: 'But *love* will not let Him.' },
+  { kind: 'text',
+    q: 'Many people argue: why would God need to die for Him to forgive man?',
+    body: ['Don’t assume that the God of all breath is like men: one who is moved by convenience, or who denies who He is at every point in time.'] },
+  { kind: 'text',
+    body: ['God is not a man, and you will never find a shadow of turning in Him. In His realm of operation, *the wages of sin is death*.',
+           'God will not change that reality just because He loves man. He will remain faithful to who He is.'],
+    pull: 'If the wage is death, then *death must be paid*.', ref: 'Numbers 23:19 · James 1:17 · Romans 6:23' },
+  { kind: 'text',
+    body: ['The only way to not need to pay with death is to take out man and restart. But love will not let Him do that.',
+           'And since man has fallen, and cannot by himself save himself,'],
+    pull: 'someone has to *step in*.' },
+  { kind: 'text',
+    lead: 'And as a good Father,',
+    body: ['God stepped in. He made His Word to become flesh like man, untainted, to pay the price of atonement,'],
+    pull: 'so that men can freely live in *righteousness* again.', ref: 'John 1:14' },
+  { kind: 'close', lines: ['God’s love is eternal.', 'His ways are unending.'], final: 'And the debt is paid.' }
+];
+(function () {
+  const q = new URLSearchParams(location.search);
+  const n = Math.min(Math.max(parseInt(q.get('slide') || '1', 10), 1), SLIDES.length);
+  const sl = SLIDES[n - 1], N = SLIDES.length;
+  const esc = s => s.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const em = s => esc(s).replace(/\*([^*]+)\*/g, '<b>$1</b>');
+  const top = `<div class="top"><div class="l"><img src="../logo/rehoflames-mark.svg" alt=""><span class="kick">${SERIES}</span></div><span class="count">${n} / ${N}</span></div>`;
+  const foot = n < N
+    ? `<div class="foot"><span class="swipe">Swipe <b>→</b></span><img src="../logo/rehoflames-wordmark-parchment.svg" alt="Rehoflames"></div>`
+    : `<div class="foot"><img src="../logo/rehoflames-wordmark.svg" alt="Rehoflames"></div>`;
+  let html;
+  if (sl.kind === 'cover') {
+    html = `<div class="s cover rf-grain">${top}<div class="main"><img class="mark" src="../logo/rehoflames-mark.svg" alt=""><h1>${sl.title}</h1><p class="sub">${esc(sl.sub)}</p></div>${foot}</div>`;
+  } else if (sl.kind === 'close') {
+    html = `<div class="s close rf-grain">${top}<div class="main"><img class="mark" src="../logo/rehoflames-mark.svg" alt="">${sl.lines.map(l => `<p class="line">${esc(l)}</p>`).join('')}<div class="final">${esc(sl.final)}</div></div>${foot}</div>`;
+  } else {
+    const roomy = sl.body.join('').length < 200 ? ' roomy' : '';
+    html = `<div class="s rf-grain${roomy}">${top}<div class="main">${sl.q ? `<h2 class="qn"><span>The question</span>${esc(sl.q)}</h2>` : ''}${sl.lead ? `<p class="lead">${esc(sl.lead)}</p>` : ''}${sl.body.map(b => `<p class="body">${em(b)}</p>`).join('')}${sl.pull ? `<div class="pull">${em(sl.pull)}</div>` : ''}${sl.ref ? `<span class="ref">${esc(sl.ref)}</span>` : ''}</div>${foot}</div>`;
+  }
+  document.getElementById('root').innerHTML = html;
+  document.title = `Rehoflames devotional, slide ${n} of ${N}`;
+})();
+</script>
+</body></html>
